@@ -1,0 +1,1983 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Подключение к сети · Сетевой атлас</title>
+    <meta
+      name="description"
+      content="Учебный конспект по сетевым протоколам. 39 тем с примерами, вопросами и практикумом."
+    />
+    <meta name="theme-color" content="#0b1628" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/cyrillic.woff2" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script defer src="../assets/search.js"></script>
+    <script defer src="../assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Перейти к содержанию</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <nav id="menu" aria-label="Меню">
+          <a href="../index.html">Главная</a><a href="topics.html" aria-current="page">Все темы</a
+          ><a href="practice.html">Практикум</a><a href="glossary.html">Словарь</a>
+        </nav>
+        <button class="openSearch" aria-label="Поиск по темам" aria-haspopup="dialog">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+          ><span>Поиск</span><kbd>Ctrl K</kbd>
+        </button>
+        <a
+          class="repo"
+          href="https://github.com/staneles-crypto/network-protocols"
+          aria-label="Проект на GitHub"
+          title="Проект на GitHub"
+          ><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.11-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.45 4.45 0 0 1 1.18 3.08c0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"
+            /></svg
+        ></a>
+        <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <div class="overview">
+        <div class="wrap inner narrow">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Глава 01</span>
+          </nav>
+          <div class="eyebrow">Глава 01 / 6 тем</div>
+          <h1>Подключение к сети</h1>
+          <div class="prose"><p>Как устройство попадает в сеть и получает доступ в интернет?</p></div>
+          <div class="rows">
+            <a class="topicRow" data-key="ethernet" href="access.html#ethernet"
+              ><span class="rank">01</span><b>Ethernet</b><span>Сеть по кабелю</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="wi-fi" href="access.html#wi-fi"
+              ><span class="rank">02</span><b>Wi-Fi</b><span>Подключение без кабеля</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="wpa3" href="access.html#wpa3"
+              ><span class="rank">03</span><b>WPA3</b><span>Защита домашней сети</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="radius" href="access.html#radius"
+              ><span class="rank">04</span><b>RADIUS</b><span>Кому разрешён вход в сеть</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="captive-portal" href="access.html#captive-portal"
+              ><span class="rank">05</span><b>Captive Portal</b><span>Страница входа в Wi-Fi</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="pppoe" href="access.html#pppoe"
+              ><span class="rank">06</span><b>PPPoE</b><span>Подключение к провайдеру</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+
+          <nav class="step" aria-label="Переход между страницами">
+            <a href="topics.html"
+              ><svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 12H4m7 7-7-7 7-7" /></svg
+              ><span><small>Назад</small>Все темы</span></a
+            ><a href="routing.html"
+              ><span><small>Дальше</small>Адреса и маршруты</span
+              ><svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </nav>
+        </div>
+      </div>
+      <section class="lesson" tabindex="-1" id="ethernet" aria-label="Ethernet">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="access.html">Подключение к сети</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Ethernet</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 01 из 39</div>
+              <h1>Ethernet</h1>
+              <div class="prose short">
+                <p>
+                  Через Ethernet компьютеры обмениваются данными по кабелю. Данные идут небольшими частями,
+                  которые называются кадрами. У каждого кадра есть MAC-адрес отправителя и получателя.
+                </p>
+                <p>
+                  Коммутатор запоминает, с какого разъёма пришёл кадр и кто его отправил. Когда придёт ответ,
+                  коммутатор уже будет знать, куда его переслать.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> В аудитории отключили интернет. Если компьютеры и файловый сервер
+                  остались в одной локальной сети, <a href="data.html#smb">общая папка</a> по-прежнему
+                  откроется.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Первый компьютер узнаёт адрес второго в местной сети.</li>
+                    <li>Коммутатор запоминает, к какому разъёму подключён каждый компьютер.</li>
+                    <li>Когда адрес известен, коммутатор передаёт данные в нужный разъём.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="routing.html#ip"
+                    >IP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="data.html#smb"
+                    >SMB
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="access.html#wi-fi"
+                    >Wi-Fi
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="topics.html"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>Все темы</span></a
+                ><a href="access.html#wi-fi"
+                  ><span><small>Дальше</small>Wi-Fi</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="access.html"
+                ><span class="tile" style="--fg: #067e6d; --tint: #d5f7ea"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6.4 6.4 0 0 1 8 0M12 20h.01"
+                    /></svg></span
+                ><span><small>Глава 01</small>Подключение к сети</span></a
+              >
+              <a class="topicRow" data-key="ethernet" href="access.html#ethernet" aria-current="page"
+                ><span class="rank">01</span><b>Ethernet</b><span>Сеть по кабелю</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wi-fi" href="access.html#wi-fi"
+                ><span class="rank">02</span><b>Wi-Fi</b><span>Подключение без кабеля</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wpa3" href="access.html#wpa3"
+                ><span class="rank">03</span><b>WPA3</b><span>Защита домашней сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="radius" href="access.html#radius"
+                ><span class="rank">04</span><b>RADIUS</b><span>Кому разрешён вход в сеть</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="captive-portal" href="access.html#captive-portal"
+                ><span class="rank">05</span><b>Captive Portal</b><span>Страница входа в Wi-Fi</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pppoe" href="access.html#pppoe"
+                ><span class="rank">06</span><b>PPPoE</b><span>Подключение к провайдеру</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="wi-fi" aria-label="Wi-Fi">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="access.html">Подключение к сети</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Wi-Fi</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 02 из 39</div>
+              <h1>Wi-Fi</h1>
+              <div class="prose short">
+                <p>
+                  По Wi-Fi телефон или ноутбук связывается с точкой доступа по радио. Название сети, которое
+                  видно в списке доступных подключений, называется SSID.
+                </p>
+                <p>
+                  В домашней сети после ввода пароля телефон и точка доступа договариваются о ключах для
+                  защиты данных. Затем телефон может получить сетевые настройки по
+                  <a href="services.html#dhcp">DHCP</a>.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Если выдернуть из роутера кабель провайдера, значок Wi-Fi
+                  останется. Связь с роутером есть, а выхода в интернет через него уже нет.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Телефон видит названия доступных сетей.</li>
+                    <li>Выбираем домашнюю сеть и вводим пароль.</li>
+                    <li>
+                      Телефон подключается к роутеру. Теперь он может получить сетевые настройки по DHCP.
+                    </li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="access.html#wpa3"
+                    >WPA3
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="access.html#radius"
+                    >RADIUS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#https"
+                    >HTTPS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="access.html#ethernet"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>Ethernet</span></a
+                ><a href="access.html#wpa3"
+                  ><span><small>Дальше</small>WPA3</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="access.html"
+                ><span class="tile" style="--fg: #067e6d; --tint: #d5f7ea"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6.4 6.4 0 0 1 8 0M12 20h.01"
+                    /></svg></span
+                ><span><small>Глава 01</small>Подключение к сети</span></a
+              >
+              <a class="topicRow" data-key="ethernet" href="access.html#ethernet"
+                ><span class="rank">01</span><b>Ethernet</b><span>Сеть по кабелю</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wi-fi" href="access.html#wi-fi" aria-current="page"
+                ><span class="rank">02</span><b>Wi-Fi</b><span>Подключение без кабеля</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wpa3" href="access.html#wpa3"
+                ><span class="rank">03</span><b>WPA3</b><span>Защита домашней сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="radius" href="access.html#radius"
+                ><span class="rank">04</span><b>RADIUS</b><span>Кому разрешён вход в сеть</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="captive-portal" href="access.html#captive-portal"
+                ><span class="rank">05</span><b>Captive Portal</b><span>Страница входа в Wi-Fi</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pppoe" href="access.html#pppoe"
+                ><span class="rank">06</span><b>PPPoE</b><span>Подключение к провайдеру</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="wpa3" aria-label="WPA3">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="access.html">Подключение к сети</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>WPA3</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 03 из 39</div>
+              <h1>WPA3</h1>
+              <div class="prose short">
+                <p>
+                  WPA3 защищает данные на участке между устройством и точкой доступа Wi-Fi. В домашнем режиме
+                  телефон и роутер проверяют, что знают один пароль, и договариваются о ключах для
+                  подключения.
+                </p>
+                <p>
+                  В симуляторе этот этап можно узнать по сообщениям <code>SAE Commit</code> и
+                  <code>SAE Confirm</code>. Сам пароль в открытом виде по радио не передаётся.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Два телефона дома подключены к Wi-Fi с одним паролем. У каждого
+                  свои ключи для связи с роутером. Дальше до сайта данные защищает уже
+                  <a href="web.html#https">HTTPS</a>.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Телефон и роутер проверяют, что знают один пароль.</li>
+                    <li>Они создают ключи для этого подключения.</li>
+                    <li>Телефон шифрует данные перед отправкой, а роутер их расшифровывает.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="access.html#wi-fi"
+                    >Wi-Fi
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="access.html#radius"
+                    >RADIUS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#tlsssl"
+                    >TLS/SSL
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="access.html#wi-fi"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>Wi-Fi</span></a
+                ><a href="access.html#radius"
+                  ><span><small>Дальше</small>RADIUS</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="access.html"
+                ><span class="tile" style="--fg: #067e6d; --tint: #d5f7ea"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6.4 6.4 0 0 1 8 0M12 20h.01"
+                    /></svg></span
+                ><span><small>Глава 01</small>Подключение к сети</span></a
+              >
+              <a class="topicRow" data-key="ethernet" href="access.html#ethernet"
+                ><span class="rank">01</span><b>Ethernet</b><span>Сеть по кабелю</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wi-fi" href="access.html#wi-fi"
+                ><span class="rank">02</span><b>Wi-Fi</b><span>Подключение без кабеля</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wpa3" href="access.html#wpa3" aria-current="page"
+                ><span class="rank">03</span><b>WPA3</b><span>Защита домашней сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="radius" href="access.html#radius"
+                ><span class="rank">04</span><b>RADIUS</b><span>Кому разрешён вход в сеть</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="captive-portal" href="access.html#captive-portal"
+                ><span class="rank">05</span><b>Captive Portal</b><span>Страница входа в Wi-Fi</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pppoe" href="access.html#pppoe"
+                ><span class="rank">06</span><b>PPPoE</b><span>Подключение к провайдеру</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="radius" aria-label="RADIUS">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="access.html">Подключение к сети</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>RADIUS</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 04 из 39</div>
+              <h1>RADIUS</h1>
+              <div class="prose short">
+                <p>
+                  RADIUS помогает управлять доступом к сети. Точка доступа принимает запрос на подключение и
+                  передаёт его серверу, который проверяет данные пользователя.
+                </p>
+                <p>
+                  При успешной проверке сервер отвечает <code>Access-Accept</code>, при отказе возвращает
+                  <code>Access-Reject</code>. Точка доступа применяет это решение.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> В вузе у каждого студента свой логин для
+                  <a href="access.html#wi-fi">Wi-Fi</a>. Если один студент выпустился, можно отключить только
+                  его учётную запись. Остальной группе ничего менять не придётся.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Студент подключается к сети вуза.</li>
+                    <li>Точка доступа передаёт запрос серверу RADIUS.</li>
+                    <li>Сервер возвращает решение, и точка доступа разрешает вход или отказывает.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="access.html#wi-fi"
+                    >Wi-Fi
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#tlsssl"
+                    >TLS/SSL
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="access.html#captive-portal"
+                    >Captive Portal
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="access.html#wpa3"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>WPA3</span></a
+                ><a href="access.html#captive-portal"
+                  ><span><small>Дальше</small>Captive Portal</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="access.html"
+                ><span class="tile" style="--fg: #067e6d; --tint: #d5f7ea"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6.4 6.4 0 0 1 8 0M12 20h.01"
+                    /></svg></span
+                ><span><small>Глава 01</small>Подключение к сети</span></a
+              >
+              <a class="topicRow" data-key="ethernet" href="access.html#ethernet"
+                ><span class="rank">01</span><b>Ethernet</b><span>Сеть по кабелю</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wi-fi" href="access.html#wi-fi"
+                ><span class="rank">02</span><b>Wi-Fi</b><span>Подключение без кабеля</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wpa3" href="access.html#wpa3"
+                ><span class="rank">03</span><b>WPA3</b><span>Защита домашней сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="radius" href="access.html#radius" aria-current="page"
+                ><span class="rank">04</span><b>RADIUS</b><span>Кому разрешён вход в сеть</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="captive-portal" href="access.html#captive-portal"
+                ><span class="rank">05</span><b>Captive Portal</b><span>Страница входа в Wi-Fi</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pppoe" href="access.html#pppoe"
+                ><span class="rank">06</span><b>PPPoE</b><span>Подключение к провайдеру</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="captive-portal" aria-label="Captive Portal">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="access.html">Подключение к сети</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Captive Portal</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 05 из 39</div>
+              <h1>Captive Portal</h1>
+              <div class="prose short">
+                <p>
+                  Captive Portal называют страницу входа в общественную сеть. К этому моменту телефон уже
+                  подключён к Wi-Fi и обычно получил IP-адрес по <a href="services.html#dhcp">DHCP</a>.
+                </p>
+                <p>
+                  Чтобы проверить доступ в интернет, телефон запрашивает знакомую страницу. В примере вместо
+                  неё приходит ответ <a href="web.html#http">HTTP 302</a>, который отправляет телефон на
+                  страницу входа.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> В кафе после подключения к сети открывается окно с правилами.
+                  Подтверждаешь их, окно закрывается, и начинают загружаться обычные сайты.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Телефон получает адрес в сети кафе.</li>
+                    <li>При проверке подключения сеть отправляет его на страницу входа.</li>
+                    <li>После подтверждения сеть разрешает выход в интернет.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="access.html#wi-fi"
+                    >Wi-Fi
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="services.html#dhcp"
+                    >DHCP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#http"
+                    >HTTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="access.html#radius"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>RADIUS</span></a
+                ><a href="access.html#pppoe"
+                  ><span><small>Дальше</small>PPPoE</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="access.html"
+                ><span class="tile" style="--fg: #067e6d; --tint: #d5f7ea"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6.4 6.4 0 0 1 8 0M12 20h.01"
+                    /></svg></span
+                ><span><small>Глава 01</small>Подключение к сети</span></a
+              >
+              <a class="topicRow" data-key="ethernet" href="access.html#ethernet"
+                ><span class="rank">01</span><b>Ethernet</b><span>Сеть по кабелю</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wi-fi" href="access.html#wi-fi"
+                ><span class="rank">02</span><b>Wi-Fi</b><span>Подключение без кабеля</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wpa3" href="access.html#wpa3"
+                ><span class="rank">03</span><b>WPA3</b><span>Защита домашней сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="radius" href="access.html#radius"
+                ><span class="rank">04</span><b>RADIUS</b><span>Кому разрешён вход в сеть</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a
+                class="topicRow"
+                data-key="captive-portal"
+                href="access.html#captive-portal"
+                aria-current="page"
+                ><span class="rank">05</span><b>Captive Portal</b><span>Страница входа в Wi-Fi</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pppoe" href="access.html#pppoe"
+                ><span class="rank">06</span><b>PPPoE</b><span>Подключение к провайдеру</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="pppoe" aria-label="PPPoE">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="access.html">Подключение к сети</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>PPPoE</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 06 из 39</div>
+              <h1>PPPoE</h1>
+              <div class="prose short">
+                <p>
+                  Через PPPoE роутер устанавливает соединение с оборудованием провайдера через
+                  <a href="access.html#ethernet">Ethernet</a>. Сначала он находит оборудование провайдера,
+                  потом создаёт сеанс и проходит проверку.
+                </p>
+                <p>
+                  Для служебных данных в примере нужно 8 байт. Если в кадре было место для 1500 байт, под
+                  IP-пакет остаётся 1492 байта.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Логин и пароль от провайдера вводят один раз при настройке роутера.
+                  На телефоне достаточно подключиться к домашнему Wi-Fi со своим паролем.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Роутер находит оборудование провайдера.</li>
+                    <li>Провайдер проверяет данные подключения.</li>
+                    <li>Роутер получает настройки и может передавать данные домашних устройств.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="access.html#ethernet"
+                    >Ethernet
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="routing.html#ip"
+                    >IP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="services.html#dhcp"
+                    >DHCP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="access.html#captive-portal"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>Captive Portal</span></a
+                ><a href="routing.html#ip"
+                  ><span><small>Дальше</small>IP</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="access.html"
+                ><span class="tile" style="--fg: #067e6d; --tint: #d5f7ea"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6.4 6.4 0 0 1 8 0M12 20h.01"
+                    /></svg></span
+                ><span><small>Глава 01</small>Подключение к сети</span></a
+              >
+              <a class="topicRow" data-key="ethernet" href="access.html#ethernet"
+                ><span class="rank">01</span><b>Ethernet</b><span>Сеть по кабелю</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wi-fi" href="access.html#wi-fi"
+                ><span class="rank">02</span><b>Wi-Fi</b><span>Подключение без кабеля</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wpa3" href="access.html#wpa3"
+                ><span class="rank">03</span><b>WPA3</b><span>Защита домашней сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="radius" href="access.html#radius"
+                ><span class="rank">04</span><b>RADIUS</b><span>Кому разрешён вход в сеть</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="captive-portal" href="access.html#captive-portal"
+                ><span class="rank">05</span><b>Captive Portal</b><span>Страница входа в Wi-Fi</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pppoe" href="access.html#pppoe" aria-current="page"
+                ><span class="rank">06</span><b>PPPoE</b><span>Подключение к провайдеру</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bottom">
+      <div class="wrap">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <div class="outlinks">
+          <a href="glossary.html#sources">Источники</a
+          ><a href="https://protocol-explorer-alpha.vercel.app/"
+            >Protocol Explorer
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg></a
+          ><a href="https://github.com/staneles-crypto/network-protocols"
+            >GitHub
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="searchBox" aria-label="Поиск по темам">
+      <div class="inputLine">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+        ><input
+          type="search"
+          autocomplete="off"
+          placeholder="Тема, понятие или порт"
+          aria-label="Тема, понятие или порт"
+          autofocus
+        /><button class="dismiss" aria-label="Закрыть поиск">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14m0-14L5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="results"></div>
+    </dialog>
+  </body>
+</html>

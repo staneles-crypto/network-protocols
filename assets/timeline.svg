@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="316" viewBox="0 0 1040 316" role="img" aria-labelledby="title description">
+  <title id="title">От запроса DNS до ответа страницы в двух уроках Protocol Explorer</title>
+  <desc id="description">DNS занимает первые 12 миллисекунд, TCP устанавливается с 24 до 58 миллисекунд. В примере HTTP ответ отмечен на 76 миллисекунде. В примере HTTPS рукопожатие TLS длится 36 миллисекунд, ответ отмечен на 112 миллисекунде.</desc>
+  <rect x="1" y="1" width="1038" height="314" rx="18" fill="#101e36"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="34" y="43" fill="#f3f7ff" font-size="24" font-weight="bold">От запроса DNS до ответа сайта</text>
+    <text x="1004" y="42" text-anchor="end" fill="#b9c9e5" font-size="17">Время в симуляторе, мс</text>
+    <g fill="#c6d6ef" font-size="17" text-anchor="middle" font-family="Consolas, monospace">
+      <text x="150" y="86">0</text>
+      <text x="234" y="86">12</text>
+      <text x="318" y="86">24</text>
+      <text x="556" y="86">58</text>
+      <text x="682" y="86">76</text>
+      <text x="808" y="86">94</text>
+      <text x="934" y="86">112</text>
+    </g>
+    <path d="M150 97V237 M234 97V237 M318 97V237 M556 97V237 M682 97V237 M808 97V237 M934 97V237" stroke="#647794" stroke-dasharray="3 5"/>
+    <path d="M234 130H318 M234 208H318" stroke="#a2b3cd" stroke-width="2" stroke-dasharray="5 6"/>
+    <g fill="#f5f8ff" font-size="22" font-weight="bold">
+      <text x="34" y="138">HTTP</text>
+      <text x="34" y="216">HTTPS</text>
+    </g>
+    <g fill="#b3a5ff">
+      <rect x="150" y="107" width="84" height="46" rx="7"/>
+      <rect x="150" y="185" width="84" height="46" rx="7"/>
+    </g>
+    <g fill="#80c2fd">
+      <rect x="318" y="107" width="236" height="46" rx="7"/>
+      <rect x="318" y="185" width="236" height="46" rx="7"/>
+    </g>
+    <g fill="#66e3c2">
+      <rect x="558" y="107" width="124" height="46" rx="7"/>
+      <rect x="810" y="185" width="124" height="46" rx="7"/>
+    </g>
+    <rect x="558" y="185" width="248" height="46" rx="7" fill="#ffd182"/>
+    <g fill="#101e36" font-size="18" font-weight="bold" text-anchor="middle">
+      <text x="192" y="137">DNS</text>
+      <text x="192" y="215">DNS</text>
+      <text x="436" y="137">TCP · 34 мс</text>
+      <text x="436" y="215">TCP · 34 мс</text>
+      <text x="682" y="215">TLS · 36 мс</text>
+      <text x="620" y="137">Обмен</text>
+      <text x="872" y="215">Обмен</text>
+    </g>
+    <g fill="#7ef0cf" font-size="19" font-weight="bold">
+      <text x="696" y="137">76 мс</text>
+      <text x="947" y="215">112 мс</text>
+    </g>
+    <path d="M34 255H1005" stroke="#354965"/>
+    <path d="M35 284H80" stroke="#b3c0d7" stroke-width="2" stroke-dasharray="5 6"/>
+    <text x="92" y="290" font-size="17" fill="#cfdef2">Пауза перед TCP</text>
+    <rect x="318" y="276" width="15" height="15" rx="3" fill="#66e3c2"/>
+    <text x="346" y="290" font-size="17" fill="#cfdef2">Обмен от запроса страницы до отметки ответа · 18 мс</text>
+  </g>
+</svg>

@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Веб и шифрование · Сетевой атлас</title>
+    <meta
+      name="description"
+      content="Учебный конспект по сетевым протоколам. 39 тем с примерами, вопросами и практикумом."
+    />
+    <meta name="theme-color" content="#0b1628" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/cyrillic.woff2" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script defer src="../assets/search.js"></script>
+    <script defer src="../assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Перейти к содержанию</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <nav id="menu" aria-label="Меню">
+          <a href="../index.html">Главная</a><a href="topics.html" aria-current="page">Все темы</a
+          ><a href="practice.html">Практикум</a><a href="glossary.html">Словарь</a>
+        </nav>
+        <button class="openSearch" aria-label="Поиск по темам" aria-haspopup="dialog">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+          ><span>Поиск</span><kbd>Ctrl K</kbd>
+        </button>
+        <a
+          class="repo"
+          href="https://github.com/staneles-crypto/network-protocols"
+          aria-label="Проект на GitHub"
+          title="Проект на GitHub"
+          ><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.11-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.45 4.45 0 0 1 1.18 3.08c0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"
+            /></svg
+        ></a>
+        <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <div class="overview">
+        <div class="wrap inner narrow">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Глава 05</span>
+          </nav>
+          <div class="eyebrow">Глава 05 / 4 темы</div>
+          <h1>Веб и шифрование</h1>
+          <div class="prose"><p>Что делает браузер, когда мы вводим адрес сайта?</p></div>
+          <div class="rows">
+            <a class="topicRow" data-key="http" href="web.html#http"
+              ><span class="rank">20</span><b>HTTP</b><span>Запросы к сайту и ответы</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="tlsssl" href="web.html#tlsssl"
+              ><span class="rank">21</span><b>TLS/SSL</b><span>Защита соединения</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="https" href="web.html#https"
+              ><span class="rank">22</span><b>HTTPS</b><span>Безопасное открытие сайта</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="websocket" href="web.html#websocket"
+              ><span class="rank">23</span><b>WebSocket</b><span>Сообщения в обе стороны</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+
+          <nav class="step" aria-label="Переход между страницами">
+            <a href="services.html"
+              ><svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 12H4m7 7-7-7 7-7" /></svg
+              ><span><small>Назад</small>Сетевые службы</span></a
+            ><a href="media.html"
+              ><span><small>Дальше</small>Звонки и трансляции</span
+              ><svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </nav>
+        </div>
+      </div>
+      <section class="lesson" tabindex="-1" id="http" aria-label="HTTP">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="web.html">Веб и шифрование</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>HTTP</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 20 из 39</div>
+              <h1>HTTP</h1>
+              <div class="prose short">
+                <p>
+                  По HTTP браузер запрашивает у сервера страницу, картинку или другие данные. В запросе
+                  указываются действие и путь. Например, <code>GET /index.html</code> означает, что браузер
+                  хочет получить главную страницу.
+                </p>
+                <p>
+                  В ответе сервер присылает код состояния. Код <code>200</code> означает успех, а
+                  <code>302</code> предлагает перейти по другому адресу. Загрузив HTML, браузер обычно
+                  отдельно запрашивает таблицу стилей и картинки.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> По старой ссылке открылась ошибка <code>404</code>. С сервером
+                  связаться удалось, просто по этому адресу нужная страница не нашлась.
+                </p>
+              </div>
+              <a class="try" href="practice.html#https"
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 3h6m-5 0v7L3 20q0 1 2 1h14q2 0 2-1l-7-10V3M7 15h10" /></svg
+                ><span>Сравнить время загрузки HTTP и HTTPS</span
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Браузер запрашивает страницу командой GET.</li>
+                    <li>Сервер ищет её и отправляет ответ. При успехе он обычно указывает код 200.</li>
+                    <li>Браузер читает страницу и отдельно запрашивает картинки.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="web.html#https"
+                    >HTTPS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#websocket"
+                    >WebSocket
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="transport.html#tcp"
+                    >TCP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="services.html#ntp"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>NTP</span></a
+                ><a href="web.html#tlsssl"
+                  ><span><small>Дальше</small>TLS/SSL</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="web.html"
+                ><span class="tile" style="--fg: #126bb6; --tint: #def1ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"
+                    /></svg></span
+                ><span><small>Глава 05</small>Веб и шифрование</span></a
+              >
+              <a class="topicRow" data-key="http" href="web.html#http" aria-current="page"
+                ><span class="rank">20</span><b>HTTP</b><span>Запросы к сайту и ответы</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="tlsssl" href="web.html#tlsssl"
+                ><span class="rank">21</span><b>TLS/SSL</b><span>Защита соединения</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="https" href="web.html#https"
+                ><span class="rank">22</span><b>HTTPS</b><span>Безопасное открытие сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="websocket" href="web.html#websocket"
+                ><span class="rank">23</span><b>WebSocket</b><span>Сообщения в обе стороны</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="tlsssl" aria-label="TLS/SSL">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="web.html">Веб и шифрование</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>TLS/SSL</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 21 из 39</div>
+              <h1>TLS/SSL</h1>
+              <div class="prose short">
+                <p>
+                  TLS защищает данные, которые идут между браузером и сайтом. Он помогает проверить, с каким
+                  сервером установлена связь, и заметить изменение сообщения по дороге. Раньше для этого
+                  использовали SSL.
+                </p>
+                <p>
+                  В начале соединения браузер и сервер договариваются о параметрах защиты. Браузер сверяет имя
+                  сайта с сертификатом, проверяет срок действия и выясняет, кому доверено его выдать.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> При входе в личный кабинет по
+                  <a href="web.html#https">HTTPS</a> пароль отправляется уже по защищённому соединению. Если
+                  на ноутбуке сбилась <a href="services.html#ntp">дата</a>, проверка сертификата может не
+                  пройти.
+                </p>
+              </div>
+              <a class="try" href="practice.html#https"
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 3h6m-5 0v7L3 20q0 1 2 1h14q2 0 2-1l-7-10V3M7 15h10" /></svg
+                ><span>Сравнить время загрузки HTTP и HTTPS</span
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Браузер и сервер выбирают способ защиты и создают ключи.</li>
+                    <li>Браузер проверяет имя сайта, срок действия сертификата и то, кто его выдал.</li>
+                    <li>Теперь стороны могут обмениваться зашифрованными данными.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="web.html#https"
+                    >HTTPS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="services.html#ntp"
+                    >NTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="transport.html#quic"
+                    >QUIC
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="web.html#http"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>HTTP</span></a
+                ><a href="web.html#https"
+                  ><span><small>Дальше</small>HTTPS</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="web.html"
+                ><span class="tile" style="--fg: #126bb6; --tint: #def1ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"
+                    /></svg></span
+                ><span><small>Глава 05</small>Веб и шифрование</span></a
+              >
+              <a class="topicRow" data-key="http" href="web.html#http"
+                ><span class="rank">20</span><b>HTTP</b><span>Запросы к сайту и ответы</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="tlsssl" href="web.html#tlsssl" aria-current="page"
+                ><span class="rank">21</span><b>TLS/SSL</b><span>Защита соединения</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="https" href="web.html#https"
+                ><span class="rank">22</span><b>HTTPS</b><span>Безопасное открытие сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="websocket" href="web.html#websocket"
+                ><span class="rank">23</span><b>WebSocket</b><span>Сообщения в обе стороны</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="https" aria-label="HTTPS">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="web.html">Веб и шифрование</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>HTTPS</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 22 из 39</div>
+              <h1>HTTPS</h1>
+              <div class="prose short">
+                <p>
+                  HTTPS добавляет к запросам и ответам <a href="web.html#http">HTTP</a> защиту с помощью
+                  <a href="web.html#tlsssl">TLS</a>. Браузер проверяет сертификат сайта, а содержимое страницы
+                  и данные формы передаются в зашифрованном виде.
+                </p>
+                <p>
+                  В симуляторе у HTTP виден путь к странице. Для HTTPS в том же месте отображаются
+                  зашифрованные данные. Из-за настройки защиты первый запрос в этом примере ушёл на 36 мс
+                  позже.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> В сети кафе отправляем преподавателю отчёт через сайт вуза. На пути
+                  от браузера до сайта содержимое файла защищено. Сам сайт получит и прочитает файл.
+                </p>
+              </div>
+              <a class="try" href="practice.html#https"
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 3h6m-5 0v7L3 20q0 1 2 1h14q2 0 2-1l-7-10V3M7 15h10" /></svg
+                ><span>Сравнить время загрузки HTTP и HTTPS</span
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Браузер узнаёт адрес сайта через DNS.</li>
+                    <li>Он проверяет сертификат сервера и настраивает шифрование.</li>
+                    <li>Браузер отправляет данные формы и получает ответ по защищённому соединению.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="web.html#http"
+                    >HTTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#tlsssl"
+                    >TLS/SSL
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="transport.html#quic"
+                    >QUIC
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="web.html#tlsssl"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>TLS/SSL</span></a
+                ><a href="web.html#websocket"
+                  ><span><small>Дальше</small>WebSocket</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="web.html"
+                ><span class="tile" style="--fg: #126bb6; --tint: #def1ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"
+                    /></svg></span
+                ><span><small>Глава 05</small>Веб и шифрование</span></a
+              >
+              <a class="topicRow" data-key="http" href="web.html#http"
+                ><span class="rank">20</span><b>HTTP</b><span>Запросы к сайту и ответы</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="tlsssl" href="web.html#tlsssl"
+                ><span class="rank">21</span><b>TLS/SSL</b><span>Защита соединения</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="https" href="web.html#https" aria-current="page"
+                ><span class="rank">22</span><b>HTTPS</b><span>Безопасное открытие сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="websocket" href="web.html#websocket"
+                ><span class="rank">23</span><b>WebSocket</b><span>Сообщения в обе стороны</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="websocket" aria-label="WebSocket">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="web.html">Веб и шифрование</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>WebSocket</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 23 из 39</div>
+              <h1>WebSocket</h1>
+              <div class="prose short">
+                <p>
+                  WebSocket держит соединение открытым, и обе стороны могут отправлять сообщения в любой
+                  момент. Это удобно для чатов, совместных редакторов и табло с текущим счётом.
+                </p>
+                <p>
+                  В примере браузер сначала отправляет запрос <a href="web.html#http">HTTP</a> к
+                  <code>/chat</code>. Сервер отвечает кодом <code>101</code> и соглашается перейти на
+                  WebSocket. Дальше сообщения идут по тому же соединению.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Одногруппник написал в чат, и текст появился сразу. Обновлять
+                  страницу или отправлять отдельный запрос за каждой новой репликой не пришлось.
+                </p>
+              </div>
+              <a class="try" href="practice.html#websocket"
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 3h6m-5 0v7L3 20q0 1 2 1h14q2 0 2-1l-7-10V3M7 15h10" /></svg
+                ><span>Посмотреть обмен сообщениями в чате</span
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Браузер предлагает серверу перейти с HTTP на WebSocket.</li>
+                    <li>В примере сервер соглашается и отвечает кодом 101.</li>
+                    <li>Дальше по этому же соединению можно переписываться в обе стороны.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="web.html#http"
+                    >HTTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="transport.html#tcp"
+                    >TCP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="media.html#webrtc"
+                    >WebRTC
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="web.html#https"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>HTTPS</span></a
+                ><a href="media.html#webrtc"
+                  ><span><small>Дальше</small>WebRTC</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="web.html"
+                ><span class="tile" style="--fg: #126bb6; --tint: #def1ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"
+                    /></svg></span
+                ><span><small>Глава 05</small>Веб и шифрование</span></a
+              >
+              <a class="topicRow" data-key="http" href="web.html#http"
+                ><span class="rank">20</span><b>HTTP</b><span>Запросы к сайту и ответы</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="tlsssl" href="web.html#tlsssl"
+                ><span class="rank">21</span><b>TLS/SSL</b><span>Защита соединения</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="https" href="web.html#https"
+                ><span class="rank">22</span><b>HTTPS</b><span>Безопасное открытие сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="websocket" href="web.html#websocket" aria-current="page"
+                ><span class="rank">23</span><b>WebSocket</b><span>Сообщения в обе стороны</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bottom">
+      <div class="wrap">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <div class="outlinks">
+          <a href="glossary.html#sources">Источники</a
+          ><a href="https://protocol-explorer-alpha.vercel.app/"
+            >Protocol Explorer
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg></a
+          ><a href="https://github.com/staneles-crypto/network-protocols"
+            >GitHub
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="searchBox" aria-label="Поиск по темам">
+      <div class="inputLine">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+        ><input
+          type="search"
+          autocomplete="off"
+          placeholder="Тема, понятие или порт"
+          aria-label="Тема, понятие или порт"
+          autofocus
+        /><button class="dismiss" aria-label="Закрыть поиск">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14m0-14L5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="results"></div>
+    </dialog>
+  </body>
+</html>

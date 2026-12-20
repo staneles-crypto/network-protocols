@@ -1,0 +1,2009 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Прокси и VPN · Сетевой атлас</title>
+    <meta
+      name="description"
+      content="Учебный конспект по сетевым протоколам. 39 тем с примерами, вопросами и практикумом."
+    />
+    <meta name="theme-color" content="#0b1628" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/cyrillic.woff2" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script defer src="../assets/search.js"></script>
+    <script defer src="../assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Перейти к содержанию</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <nav id="menu" aria-label="Меню">
+          <a href="../index.html">Главная</a><a href="topics.html" aria-current="page">Все темы</a
+          ><a href="practice.html">Практикум</a><a href="glossary.html">Словарь</a>
+        </nav>
+        <button class="openSearch" aria-label="Поиск по темам" aria-haspopup="dialog">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+          ><span>Поиск</span><kbd>Ctrl K</kbd>
+        </button>
+        <a
+          class="repo"
+          href="https://github.com/staneles-crypto/network-protocols"
+          aria-label="Проект на GitHub"
+          title="Проект на GitHub"
+          ><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.11-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.45 4.45 0 0 1 1.18 3.08c0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"
+            /></svg
+        ></a>
+        <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <div class="overview">
+        <div class="wrap inner narrow">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Глава 08</span>
+          </nav>
+          <div class="eyebrow">Глава 08 / 6 тем</div>
+          <h1>Прокси и VPN</h1>
+          <div class="prose"><p>Кто пересылает запросы и где заканчивается защищённое соединение?</p></div>
+          <div class="rows">
+            <a class="topicRow" data-key="http-proxy" href="gateways.html#http-proxy"
+              ><span class="rank">34</span><b>HTTP Proxy</b><span>Прокси со стороны пользователя</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="socks5" href="gateways.html#socks5"
+              ><span class="rank">35</span><b>SOCKS5</b><span>Прокси для разных программ</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="reverse-proxy" href="gateways.html#reverse-proxy"
+              ><span class="rank">36</span><b>Reverse Proxy</b><span>Прокси со стороны сайта</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ssh" href="gateways.html#ssh"
+              ><span class="rank">37</span><b>SSH</b><span>Удалённая работа с сервером</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="wireguard" href="gateways.html#wireguard"
+              ><span class="rank">38</span><b>WireGuard</b><span>Подключение через VPN</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ipsec" href="gateways.html#ipsec"
+              ><span class="rank">39</span><b>IPsec</b><span>Защита данных между сетями</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+
+          <nav class="step" aria-label="Переход между страницами">
+            <a href="data.html"
+              ><svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 12H4m7 7-7-7 7-7" /></svg
+              ><span><small>Назад</small>Почта, файлы и устройства</span></a
+            ><a href="practice.html"
+              ><span><small>Дальше</small>Практикум</span
+              ><svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </nav>
+        </div>
+      </div>
+      <section class="lesson" tabindex="-1" id="http-proxy" aria-label="HTTP Proxy">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="gateways.html">Прокси и VPN</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>HTTP Proxy</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 34 из 39</div>
+              <h1>HTTP Proxy</h1>
+              <div class="prose short">
+                <p>
+                  HTTP-прокси принимает запрос браузера и обращается к сайту от его имени. Адрес прокси
+                  указывают в настройках браузера или всей системы.
+                </p>
+                <p>
+                  Для обычного <a href="web.html#http">HTTP</a> прокси может сам получить страницу. Для HTTPS
+                  браузер обычно просит открыть соединение командой <code>CONNECT</code>, а затем настраивает
+                  <a href="web.html#tlsssl">TLS</a> с сайтом.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> В компьютерном классе все браузеры могут выходить в интернет через
+                  один сервер. Пользователь вводит адрес нужного сайта как обычно, а браузер сначала
+                  обращается к прокси.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Браузер соединяется с прокси.</li>
+                    <li>Для обычного HTTP прокси сам запрашивает страницу у сайта.</li>
+                    <li>
+                      Прокси возвращает ответ браузеру. Для HTTPS он может открыть сквозное соединение с
+                      сайтом.
+                    </li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="gateways.html#reverse-proxy"
+                    >Reverse Proxy
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="gateways.html#socks5"
+                    >SOCKS5
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#https"
+                    >HTTPS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="data.html#modbus"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>Modbus</span></a
+                ><a href="gateways.html#socks5"
+                  ><span><small>Дальше</small>SOCKS5</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="gateways.html"
+                ><span class="tile" style="--fg: #5053bc; --tint: #e9e9ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5" /></svg></span
+                ><span><small>Глава 08</small>Прокси и VPN</span></a
+              >
+              <a class="topicRow" data-key="http-proxy" href="gateways.html#http-proxy" aria-current="page"
+                ><span class="rank">34</span><b>HTTP Proxy</b><span>Прокси со стороны пользователя</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="socks5" href="gateways.html#socks5"
+                ><span class="rank">35</span><b>SOCKS5</b><span>Прокси для разных программ</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="reverse-proxy" href="gateways.html#reverse-proxy"
+                ><span class="rank">36</span><b>Reverse Proxy</b><span>Прокси со стороны сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ssh" href="gateways.html#ssh"
+                ><span class="rank">37</span><b>SSH</b><span>Удалённая работа с сервером</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wireguard" href="gateways.html#wireguard"
+                ><span class="rank">38</span><b>WireGuard</b><span>Подключение через VPN</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ipsec" href="gateways.html#ipsec"
+                ><span class="rank">39</span><b>IPsec</b><span>Защита данных между сетями</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="socks5" aria-label="SOCKS5">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="gateways.html">Прокси и VPN</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>SOCKS5</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 35 из 39</div>
+              <h1>SOCKS5</h1>
+              <div class="prose short">
+                <p>
+                  SOCKS5 позволяет программе связаться с нужным сервером через посредника. Программа сообщает
+                  прокси адрес и порт назначения. Самому прокси при этом не нужно разбираться в командах почты
+                  или запросах к сайту.
+                </p>
+                <p>
+                  В уроке клиент сначала договаривается о способе входа, а потом просит прокси установить
+                  соединение. Когда прокси подтверждает подключение, клиент начинает обмен с сервером.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Почтовая программа подключается к серверу через SOCKS5. За
+                  пересылку данных отвечает прокси, а за шифрование соединения с почтовым сервером отвечает
+                  <a href="web.html#tlsssl">TLS</a>.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Программа подключается к прокси.</li>
+                    <li>Она передаёт адрес и порт нужного сервера.</li>
+                    <li>Прокси устанавливает соединение и пересылает данные в обе стороны.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="gateways.html#http-proxy"
+                    >HTTP Proxy
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#tlsssl"
+                    >TLS/SSL
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="data.html#imap"
+                    >IMAP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="gateways.html#http-proxy"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>HTTP Proxy</span></a
+                ><a href="gateways.html#reverse-proxy"
+                  ><span><small>Дальше</small>Reverse Proxy</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="gateways.html"
+                ><span class="tile" style="--fg: #5053bc; --tint: #e9e9ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5" /></svg></span
+                ><span><small>Глава 08</small>Прокси и VPN</span></a
+              >
+              <a class="topicRow" data-key="http-proxy" href="gateways.html#http-proxy"
+                ><span class="rank">34</span><b>HTTP Proxy</b><span>Прокси со стороны пользователя</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="socks5" href="gateways.html#socks5" aria-current="page"
+                ><span class="rank">35</span><b>SOCKS5</b><span>Прокси для разных программ</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="reverse-proxy" href="gateways.html#reverse-proxy"
+                ><span class="rank">36</span><b>Reverse Proxy</b><span>Прокси со стороны сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ssh" href="gateways.html#ssh"
+                ><span class="rank">37</span><b>SSH</b><span>Удалённая работа с сервером</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wireguard" href="gateways.html#wireguard"
+                ><span class="rank">38</span><b>WireGuard</b><span>Подключение через VPN</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ipsec" href="gateways.html#ipsec"
+                ><span class="rank">39</span><b>IPsec</b><span>Защита данных между сетями</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="reverse-proxy" aria-label="Reverse Proxy">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="gateways.html">Прокси и VPN</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Reverse Proxy</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 36 из 39</div>
+              <h1>Reverse Proxy</h1>
+              <div class="prose short">
+                <p>
+                  Обратный прокси принимает запросы со стороны посетителей сайта и передаёт их внутренним
+                  серверам. Браузеру достаточно знать один адрес сайта.
+                </p>
+                <p>
+                  В уроке защищённое соединение <a href="web.html#https">HTTPS</a> заканчивается на прокси. До
+                  внутреннего приложения прокси открывает отдельное соединение. Поэтому в журнале на этом
+                  участке снова виден запрос <code>GET /</code>.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Университет хранит расписание и фотографии на разных серверах.
+                  Прокси выбирает нужный сервер по адресу страницы. Для студента всё открывается по одному
+                  адресу.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Браузер отправляет запрос на адрес сайта.</li>
+                    <li>Прокси выбирает сервер, который обработает этот запрос.</li>
+                    <li>Прокси получает результат и возвращает его браузеру.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="gateways.html#http-proxy"
+                    >HTTP Proxy
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#https"
+                    >HTTPS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#http"
+                    >HTTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="gateways.html#socks5"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>SOCKS5</span></a
+                ><a href="gateways.html#ssh"
+                  ><span><small>Дальше</small>SSH</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="gateways.html"
+                ><span class="tile" style="--fg: #5053bc; --tint: #e9e9ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5" /></svg></span
+                ><span><small>Глава 08</small>Прокси и VPN</span></a
+              >
+              <a class="topicRow" data-key="http-proxy" href="gateways.html#http-proxy"
+                ><span class="rank">34</span><b>HTTP Proxy</b><span>Прокси со стороны пользователя</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="socks5" href="gateways.html#socks5"
+                ><span class="rank">35</span><b>SOCKS5</b><span>Прокси для разных программ</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a
+                class="topicRow"
+                data-key="reverse-proxy"
+                href="gateways.html#reverse-proxy"
+                aria-current="page"
+                ><span class="rank">36</span><b>Reverse Proxy</b><span>Прокси со стороны сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ssh" href="gateways.html#ssh"
+                ><span class="rank">37</span><b>SSH</b><span>Удалённая работа с сервером</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wireguard" href="gateways.html#wireguard"
+                ><span class="rank">38</span><b>WireGuard</b><span>Подключение через VPN</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ipsec" href="gateways.html#ipsec"
+                ><span class="rank">39</span><b>IPsec</b><span>Защита данных между сетями</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="ssh" aria-label="SSH">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="gateways.html">Прокси и VPN</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>SSH</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 37 из 39</div>
+              <h1>SSH</h1>
+              <div class="prose short">
+                <p>
+                  SSH даёт возможность работать с другим компьютером через защищённое соединение. Обычно на
+                  своём устройстве открывают терминал, вводят команду и получают результат с удалённой машины.
+                </p>
+                <p>
+                  Сначала клиент проверяет ключ сервера. Затем сервер проверяет, разрешён ли вход
+                  пользователю. В уроке для этого используется ключ пользователя. Эти две проверки решают
+                  разные задачи.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Со своего ноутбука открываем терминал учебного сервера. Если
+                  запросить список файлов, на экране появится содержимое папки на сервере.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Клиент проверяет ключ сервера.</li>
+                    <li>Сервер проверяет, разрешён ли вход пользователю.</li>
+                    <li>Пользователь открывает терминал и вводит команды.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="data.html#ftp"
+                    >FTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#tlsssl"
+                    >TLS/SSL
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="gateways.html#wireguard"
+                    >WireGuard
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="gateways.html#reverse-proxy"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>Reverse Proxy</span></a
+                ><a href="gateways.html#wireguard"
+                  ><span><small>Дальше</small>WireGuard</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="gateways.html"
+                ><span class="tile" style="--fg: #5053bc; --tint: #e9e9ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5" /></svg></span
+                ><span><small>Глава 08</small>Прокси и VPN</span></a
+              >
+              <a class="topicRow" data-key="http-proxy" href="gateways.html#http-proxy"
+                ><span class="rank">34</span><b>HTTP Proxy</b><span>Прокси со стороны пользователя</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="socks5" href="gateways.html#socks5"
+                ><span class="rank">35</span><b>SOCKS5</b><span>Прокси для разных программ</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="reverse-proxy" href="gateways.html#reverse-proxy"
+                ><span class="rank">36</span><b>Reverse Proxy</b><span>Прокси со стороны сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ssh" href="gateways.html#ssh" aria-current="page"
+                ><span class="rank">37</span><b>SSH</b><span>Удалённая работа с сервером</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wireguard" href="gateways.html#wireguard"
+                ><span class="rank">38</span><b>WireGuard</b><span>Подключение через VPN</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ipsec" href="gateways.html#ipsec"
+                ><span class="rank">39</span><b>IPsec</b><span>Защита данных между сетями</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="wireguard" aria-label="WireGuard">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="gateways.html">Прокси и VPN</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>WireGuard</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 38 из 39</div>
+              <h1>WireGuard</h1>
+              <div class="prose short">
+                <p>
+                  WireGuard создаёт защищённый канал между устройствами. Внутри него передаются обычные
+                  <a href="routing.html#ip">IP-пакеты</a>, а для доставки зашифрованных данных между концами
+                  канала используется <a href="transport.html#udp">UDP</a>.
+                </p>
+                <p>
+                  Какие именно запросы пойдут через VPN, зависит от настроек. Например, можно направить туда
+                  только пакеты для рабочей сети, оставив остальной интернет на обычном подключении.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Сотрудник работает из дома и открывает
+                  <a href="data.html#smb">общую папку</a>, доступную только из офиса. Запрос доходит до
+                  VPN-сервера в зашифрованном виде, а дальше попадает в сеть организации.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Ноутбук устанавливает защищённую связь с VPN-сервером.</li>
+                    <li>Нужные пакеты шифруются и отправляются по UDP.</li>
+                    <li>Сервер снимает внешнее шифрование и передаёт пакеты дальше в рабочую сеть.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="gateways.html#ipsec"
+                    >IPsec
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="transport.html#udp"
+                    >UDP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#https"
+                    >HTTPS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="gateways.html#ssh"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>SSH</span></a
+                ><a href="gateways.html#ipsec"
+                  ><span><small>Дальше</small>IPsec</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="gateways.html"
+                ><span class="tile" style="--fg: #5053bc; --tint: #e9e9ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5" /></svg></span
+                ><span><small>Глава 08</small>Прокси и VPN</span></a
+              >
+              <a class="topicRow" data-key="http-proxy" href="gateways.html#http-proxy"
+                ><span class="rank">34</span><b>HTTP Proxy</b><span>Прокси со стороны пользователя</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="socks5" href="gateways.html#socks5"
+                ><span class="rank">35</span><b>SOCKS5</b><span>Прокси для разных программ</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="reverse-proxy" href="gateways.html#reverse-proxy"
+                ><span class="rank">36</span><b>Reverse Proxy</b><span>Прокси со стороны сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ssh" href="gateways.html#ssh"
+                ><span class="rank">37</span><b>SSH</b><span>Удалённая работа с сервером</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wireguard" href="gateways.html#wireguard" aria-current="page"
+                ><span class="rank">38</span><b>WireGuard</b><span>Подключение через VPN</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ipsec" href="gateways.html#ipsec"
+                ><span class="rank">39</span><b>IPsec</b><span>Защита данных между сетями</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="ipsec" aria-label="IPsec">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="gateways.html">Прокси и VPN</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>IPsec</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 39 из 39</div>
+              <h1>IPsec</h1>
+              <div class="prose short">
+                <p>
+                  IPsec позволяет защищать <a href="routing.html#ip">IP-пакеты</a> при передаче через
+                  интернет. С его помощью можно соединить две локальные сети, даже если они находятся в разных
+                  городах.
+                </p>
+                <p>
+                  В уроке роутеры сначала проверяют друг друга и договариваются о параметрах защиты по IKEv2.
+                  Затем они используют ESP для передачи зашифрованных пакетов между сетями.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Сотрудник отправляет документ на принтер в другом офисе. Первый
+                  роутер шифрует пакет, второй проверяет и расшифровывает его, а затем передаёт принтеру.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Роутеры двух офисов проверяют друг друга и договариваются о защите.</li>
+                    <li>Первый роутер шифрует пакет и отправляет его второму.</li>
+                    <li>Второй проверяет пакет, расшифровывает его и передаёт принтеру.</li>
+                  </ol>
+                  <h3 id="limits">На каком участке защищены данные</h3>
+                  <div class="tableWrap" tabindex="0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Вариант</th>
+                          <th>Что передаётся посреднику</th>
+                          <th>Где заканчивается защита в примере</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>CONNECT и HTTPS</td>
+                          <td>Поток байтов к выбранному сайту</td>
+                          <td>TLS до сайта</td>
+                        </tr>
+                        <tr>
+                          <td>Обратный прокси с разгрузкой TLS</td>
+                          <td>Веб-запрос пользователя</td>
+                          <td>Клиентский TLS до прокси</td>
+                        </tr>
+                        <tr>
+                          <td>WireGuard или IPsec</td>
+                          <td>Пакеты, выбранные для тоннеля</td>
+                          <td>VPN до второго конца тоннеля</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    Эти механизмы могут работать одновременно. Если открыть
+                    <a href="web.html#https">HTTPS</a> через VPN, шлюз снимет внешнюю защиту VPN. Внутренний
+                    TLS сохранится до той стороны, с которой браузер установил HTTPS-соединение.
+                  </p>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="gateways.html#wireguard"
+                    >WireGuard
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="routing.html#ip"
+                    >IP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="transport.html#udp"
+                    >UDP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="gateways.html#wireguard"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>WireGuard</span></a
+                ><a href="practice.html"
+                  ><span><small>Дальше</small>Практикум</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="gateways.html"
+                ><span class="tile" style="--fg: #5053bc; --tint: #e9e9ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5" /></svg></span
+                ><span><small>Глава 08</small>Прокси и VPN</span></a
+              >
+              <a class="topicRow" data-key="http-proxy" href="gateways.html#http-proxy"
+                ><span class="rank">34</span><b>HTTP Proxy</b><span>Прокси со стороны пользователя</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="socks5" href="gateways.html#socks5"
+                ><span class="rank">35</span><b>SOCKS5</b><span>Прокси для разных программ</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="reverse-proxy" href="gateways.html#reverse-proxy"
+                ><span class="rank">36</span><b>Reverse Proxy</b><span>Прокси со стороны сайта</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ssh" href="gateways.html#ssh"
+                ><span class="rank">37</span><b>SSH</b><span>Удалённая работа с сервером</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="wireguard" href="gateways.html#wireguard"
+                ><span class="rank">38</span><b>WireGuard</b><span>Подключение через VPN</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ipsec" href="gateways.html#ipsec" aria-current="page"
+                ><span class="rank">39</span><b>IPsec</b><span>Защита данных между сетями</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bottom">
+      <div class="wrap">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <div class="outlinks">
+          <a href="glossary.html#sources">Источники</a
+          ><a href="https://protocol-explorer-alpha.vercel.app/"
+            >Protocol Explorer
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg></a
+          ><a href="https://github.com/staneles-crypto/network-protocols"
+            >GitHub
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="searchBox" aria-label="Поиск по темам">
+      <div class="inputLine">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+        ><input
+          type="search"
+          autocomplete="off"
+          placeholder="Тема, понятие или порт"
+          aria-label="Тема, понятие или порт"
+          autofocus
+        /><button class="dismiss" aria-label="Закрыть поиск">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14m0-14L5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="results"></div>
+    </dialog>
+  </body>
+</html>

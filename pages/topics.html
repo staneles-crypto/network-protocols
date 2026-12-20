@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Все темы · Сетевой атлас</title>
+    <meta
+      name="description"
+      content="Учебный конспект по сетевым протоколам. 39 тем с примерами, вопросами и практикумом."
+    />
+    <meta name="theme-color" content="#0b1628" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/cyrillic.woff2" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script defer src="../assets/search.js"></script>
+    <script defer src="../assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Перейти к содержанию</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <nav id="menu" aria-label="Меню">
+          <a href="../index.html">Главная</a><a href="topics.html" aria-current="page">Все темы</a
+          ><a href="practice.html">Практикум</a><a href="glossary.html">Словарь</a>
+        </nav>
+        <button class="openSearch" aria-label="Поиск по темам" aria-haspopup="dialog">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+          ><span>Поиск</span><kbd>Ctrl K</kbd>
+        </button>
+        <a
+          class="repo"
+          href="https://github.com/staneles-crypto/network-protocols"
+          aria-label="Проект на GitHub"
+          title="Проект на GitHub"
+          ><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.11-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.45 4.45 0 0 1 1.18 3.08c0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"
+            /></svg
+        ></a>
+        <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <div class="wrap inner catalog">
+        <nav class="crumbs" aria-label="Навигация по разделам">
+          <a href="../index.html">Главная</a
+          ><svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 6 6 6-6 6" /></svg
+          ><span>Все темы</span>
+        </nav>
+        <h1>Все темы</h1>
+        <div class="lookup inputLine">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+          ><input type="search" aria-label="Поиск по всем темам" placeholder="Например, DNS, почта или 443" />
+        </div>
+        <div class="filters">
+          <button aria-pressed="true" data-cat="">Все <span>39</span></button
+          ><button aria-pressed="false" data-cat="Основы">Основы <span>11</span></button
+          ><button aria-pressed="false" data-cat="Приложения">Приложения <span>19</span></button
+          ><button aria-pressed="false" data-cat="Безопасность">Безопасность <span>9</span></button>
+        </div>
+        <p id="empty" hidden>Ничего не нашлось. Попробуйте другое слово или выберите «Все».</p>
+        <section class="group" id="category1">
+          <h2>Основы</h2>
+          <div class="rows">
+            <a class="topicRow" data-key="ethernet" href="access.html#ethernet"
+              ><span class="rank">01</span><b>Ethernet</b><span>Сеть по кабелю</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="wi-fi" href="access.html#wi-fi"
+              ><span class="rank">02</span><b>Wi-Fi</b><span>Подключение без кабеля</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="pppoe" href="access.html#pppoe"
+              ><span class="rank">06</span><b>PPPoE</b><span>Подключение к провайдеру</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ip" href="routing.html#ip"
+              ><span class="rank">07</span><b>IP</b><span>Как пакет находит адресата</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ipv6" href="routing.html#ipv6"
+              ><span class="rank">08</span><b>IPv6</b><span>Больше адресов для устройств</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="icmp" href="routing.html#icmp"
+              ><span class="rank">09</span><b>ICMP</b><span>Проверка связи</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="bgp" href="routing.html#bgp"
+              ><span class="rank">10</span><b>BGP</b><span>Как сети выбирают маршруты</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="igmp" href="routing.html#igmp"
+              ><span class="rank">11</span><b>IGMP</b><span>Один телеканал на несколько экранов</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="tcp" href="transport.html#tcp"
+              ><span class="rank">12</span><b>TCP</b><span>Доставка данных по порядку</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="udp" href="transport.html#udp"
+              ><span class="rank">13</span><b>UDP</b><span>Отправка отдельных сообщений</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="quic" href="transport.html#quic"
+              ><span class="rank">14</span><b>QUIC</b><span>Загрузка страницы по HTTP/3</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+        </section>
+        <section class="group" id="category2">
+          <h2>Приложения</h2>
+          <div class="rows">
+            <a class="topicRow" data-key="captive-portal" href="access.html#captive-portal"
+              ><span class="rank">05</span><b>Captive Portal</b><span>Страница входа в Wi-Fi</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="dhcp" href="services.html#dhcp"
+              ><span class="rank">15</span><b>DHCP</b><span>Настройки сети автоматически</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="dns" href="services.html#dns"
+              ><span class="rank">16</span><b>DNS</b><span>Как найти сайт по имени</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ntp" href="services.html#ntp"
+              ><span class="rank">19</span><b>NTP</b><span>Точное время на устройстве</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="http" href="web.html#http"
+              ><span class="rank">20</span><b>HTTP</b><span>Запросы к сайту и ответы</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="websocket" href="web.html#websocket"
+              ><span class="rank">23</span><b>WebSocket</b><span>Сообщения в обе стороны</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="webrtc" href="media.html#webrtc"
+              ><span class="rank">24</span><b>WebRTC</b><span>Видеосвязь из браузера</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="sip" href="media.html#sip"
+              ><span class="rank">25</span><b>SIP</b><span>Управление звонком</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="rtsp" href="media.html#rtsp"
+              ><span class="rank">26</span><b>RTSP</b><span>Управление потоком с камеры</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="rtmp" href="media.html#rtmp"
+              ><span class="rank">27</span><b>RTMP</b><span>Отправка эфира на площадку</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="smtp" href="data.html#smtp"
+              ><span class="rank">28</span><b>SMTP</b><span>Отправка почты</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="imap" href="data.html#imap"
+              ><span class="rank">29</span><b>IMAP</b><span>Почта на разных устройствах</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="pop3" href="data.html#pop3"
+              ><span class="rank">30</span><b>POP3</b><span>Загрузка писем на компьютер</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ftp" href="data.html#ftp"
+              ><span class="rank">31</span><b>FTP</b><span>Передача файлов</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="smb" href="data.html#smb"
+              ><span class="rank">32</span><b>SMB</b><span>Общая папка в сети</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="modbus" href="data.html#modbus"
+              ><span class="rank">33</span><b>Modbus</b><span>Получение данных с оборудования</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="http-proxy" href="gateways.html#http-proxy"
+              ><span class="rank">34</span><b>HTTP Proxy</b><span>Прокси со стороны пользователя</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="socks5" href="gateways.html#socks5"
+              ><span class="rank">35</span><b>SOCKS5</b><span>Прокси для разных программ</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="reverse-proxy" href="gateways.html#reverse-proxy"
+              ><span class="rank">36</span><b>Reverse Proxy</b><span>Прокси со стороны сайта</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+        </section>
+        <section class="group" id="category3">
+          <h2>Безопасность</h2>
+          <div class="rows">
+            <a class="topicRow" data-key="wpa3" href="access.html#wpa3"
+              ><span class="rank">03</span><b>WPA3</b><span>Защита домашней сети</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="radius" href="access.html#radius"
+              ><span class="rank">04</span><b>RADIUS</b><span>Кому разрешён вход в сеть</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="dns-over-https" href="services.html#dns-over-https"
+              ><span class="rank">17</span><b>DNS over HTTPS</b><span>Запрос имени по защищённому каналу</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="dnssec" href="services.html#dnssec"
+              ><span class="rank">18</span><b>DNSSEC</b><span>Проверка ответа DNS</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="tlsssl" href="web.html#tlsssl"
+              ><span class="rank">21</span><b>TLS/SSL</b><span>Защита соединения</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="https" href="web.html#https"
+              ><span class="rank">22</span><b>HTTPS</b><span>Безопасное открытие сайта</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ssh" href="gateways.html#ssh"
+              ><span class="rank">37</span><b>SSH</b><span>Удалённая работа с сервером</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="wireguard" href="gateways.html#wireguard"
+              ><span class="rank">38</span><b>WireGuard</b><span>Подключение через VPN</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ipsec" href="gateways.html#ipsec"
+              ><span class="rank">39</span><b>IPsec</b><span>Защита данных между сетями</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="bottom">
+      <div class="wrap">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <div class="outlinks">
+          <a href="glossary.html#sources">Источники</a
+          ><a href="https://protocol-explorer-alpha.vercel.app/"
+            >Protocol Explorer
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg></a
+          ><a href="https://github.com/staneles-crypto/network-protocols"
+            >GitHub
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="searchBox" aria-label="Поиск по темам">
+      <div class="inputLine">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+        ><input
+          type="search"
+          autocomplete="off"
+          placeholder="Тема, понятие или порт"
+          aria-label="Тема, понятие или порт"
+          autofocus
+        /><button class="dismiss" aria-label="Закрыть поиск">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14m0-14L5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="results"></div>
+    </dialog>
+  </body>
+</html>

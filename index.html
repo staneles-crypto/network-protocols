@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Как работает интернет · Сетевой атлас</title>
+    <meta
+      name="description"
+      content="Учебный конспект по сетевым протоколам. 39 тем с примерами, вопросами и практикумом."
+    />
+    <meta name="theme-color" content="#0b1628" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/cyrillic.woff2" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/search.js"></script>
+    <script defer src="assets/site.js"></script>
+  </head>
+  <body class="home">
+    <a class="skip" href="#content">Перейти к содержанию</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <nav id="menu" aria-label="Меню">
+          <a href="index.html" aria-current="page">Главная</a><a href="pages/topics.html">Все темы</a
+          ><a href="pages/practice.html">Практикум</a><a href="pages/glossary.html">Словарь</a>
+        </nav>
+        <button class="openSearch" aria-label="Поиск по темам" aria-haspopup="dialog">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+          ><span>Поиск</span><kbd>Ctrl K</kbd>
+        </button>
+        <a
+          class="repo"
+          href="https://github.com/staneles-crypto/network-protocols"
+          aria-label="Проект на GitHub"
+          title="Проект на GitHub"
+          ><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.11-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.45 4.45 0 0 1 1.18 3.08c0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"
+            /></svg
+        ></a>
+        <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <section class="hero">
+        <div class="wrap">
+          <div class="heroCopy">
+            <div class="eyebrow"><i></i> Конспект по сетям</div>
+            <h1>Как работает<br /><em>интернет</em></h1>
+            <p>39 тем о том, как открываются сайты, приходят письма и работает видеосвязь.</p>
+            <div class="pair">
+              <a class="btn" href="pages/topics.html"
+                >Все темы
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+              ><a class="btn muted" href="pages/access.html#ethernet"
+                ><svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14" />
+                </svg>
+                Читать по порядку</a
+              >
+            </div>
+          </div>
+          <svg
+            class="stack"
+            viewBox="0 0 592 411"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-labelledby="graph-title"
+            role="group"
+          >
+            <title id="graph-title">
+              Четыре уровня сетевой модели TCP/IP. Нажмите на слой, чтобы открыть пример протокола.
+            </title>
+            <defs>
+              <linearGradient id="fadegrid">
+                <stop stop-color="white" stop-opacity="0" />
+                <stop offset=".24" stop-color="white" />
+                <stop offset=".71" stop-color="white" />
+                <stop offset="1" stop-color="white" stop-opacity="0" />
+              </linearGradient>
+              <mask id="crop"><rect width="570" height="398" fill="url(#fadegrid)" /></mask>
+              <filter id="light" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="3.8" />
+              </filter>
+              <path
+                id="tile"
+                d="M-163 -4 -9 -78Q0 -82 9 -78L163 -4Q171 0 163 4L9 78Q0 82 -9 78L-163 4Q-171 0 -163 -4Z"
+              />
+              <path id="rim" d="M-167 0v12q0 3 6 5L-9 90Q0 94 9 90L161 17q6 -3 6 -5V0L9 78Q0 82 -9 78Z" />
+              <pattern width="36" height="17.28" id="micro" patternUnits="userSpaceOnUse">
+                <path
+                  d="M0 0L36 17.28M0 17.28L36 0"
+                  fill="none"
+                  stroke="#dcfaff"
+                  stroke-opacity=".12"
+                  stroke-width=".7"
+                />
+              </pattern>
+              <linearGradient id="top0" x2=".95" y2=".38">
+                <stop stop-color="#66ffe0" stop-opacity=".68" />
+                <stop offset=".36" stop-color="#0e6167" />
+                <stop offset=".95" stop-color="#0e393e" />
+                <stop offset="1" stop-color="#0e6167" />
+              </linearGradient>
+              <linearGradient id="side0">
+                <stop stop-color="#0e393e" />
+                <stop offset=".42" stop-color="#0e6167" />
+                <stop offset=".5" stop-color="#66ffe0" />
+                <stop offset=".505" stop-color="#0e6167" />
+                <stop offset=".94" stop-color="#0e393e" />
+                <stop offset="1" stop-color="#0e6167" />
+              </linearGradient>
+              <linearGradient id="top1" x2=".95" y2=".38">
+                <stop stop-color="#68bbff" stop-opacity=".68" />
+                <stop offset=".36" stop-color="#205da2" />
+                <stop offset=".95" stop-color="#142e58" />
+                <stop offset="1" stop-color="#205da2" />
+              </linearGradient>
+              <linearGradient id="side1">
+                <stop stop-color="#142e58" />
+                <stop offset=".42" stop-color="#205da2" />
+                <stop offset=".5" stop-color="#68bbff" />
+                <stop offset=".505" stop-color="#205da2" />
+                <stop offset=".94" stop-color="#142e58" />
+                <stop offset="1" stop-color="#205da2" />
+              </linearGradient>
+              <linearGradient id="top2" x2=".95" y2=".38">
+                <stop stop-color="#b4a1ff" stop-opacity=".68" />
+                <stop offset=".36" stop-color="#6649ae" />
+                <stop offset=".95" stop-color="#31295e" />
+                <stop offset="1" stop-color="#6649ae" />
+              </linearGradient>
+              <linearGradient id="side2">
+                <stop stop-color="#31295e" />
+                <stop offset=".42" stop-color="#6649ae" />
+                <stop offset=".5" stop-color="#b4a1ff" />
+                <stop offset=".505" stop-color="#6649ae" />
+                <stop offset=".94" stop-color="#31295e" />
+                <stop offset="1" stop-color="#6649ae" />
+              </linearGradient>
+              <linearGradient id="top3" x2=".95" y2=".38">
+                <stop stop-color="#ffbc71" stop-opacity=".68" />
+                <stop offset=".36" stop-color="#924f28" />
+                <stop offset=".95" stop-color="#472e31" />
+                <stop offset="1" stop-color="#924f28" />
+              </linearGradient>
+              <linearGradient id="side3">
+                <stop stop-color="#472e31" />
+                <stop offset=".42" stop-color="#924f28" />
+                <stop offset=".5" stop-color="#ffbc71" />
+                <stop offset=".505" stop-color="#924f28" />
+                <stop offset=".94" stop-color="#472e31" />
+                <stop offset="1" stop-color="#924f28" />
+              </linearGradient>
+            </defs>
+            <g mask="url(#crop)" fill="none" stroke="#698ab1">
+              <path
+                d="M-50 -163l560 280m-560 666l560 -280 M-50 -126l560 280m-560 592l560 -280 M-50 -89l560 280m-560 518l560 -280 M-50 -52l560 280m-560 444l560 -280 M-50 -15l560 280m-560 370l560 -280 M-50 22l560 280m-560 296l560 -280 M-50 59l560 280m-560 222l560 -280 M-50 96l560 280m-560 148l560 -280 M-50 133l560 280m-560 74l560 -280 M-50 170l560 280m-560 0l560 -280 M-50 207l560 280m-560 -74l560 -280 M-50 244l560 280m-560 -148l560 -280 M-50 281l560 280m-560 -222l560 -280 M-50 318l560 280m-560 -296l560 -280 M-50 355l560 280m-560 -370l560 -280 M-50 392l560 280m-560 -444l560 -280 M-50 429l560 280m-560 -518l560 -280 M-50 466l560 280m-560 -592l560 -280 M-50 503l560 280m-560 -666l560 -280"
+                opacity=".23"
+              />
+              <path
+                d="M50 92V301M384 92V301M217 8V399M11 96l76 38m222 -98 129 65M20 326l181 82m164 -66 83 -41"
+                stroke-dasharray="3 5"
+                opacity=".65"
+              />
+              <path
+                d="M-8 197l37 18v48l56 28M121 26V58l-50 24M295 33 345 8l50 26v28l50 25M283 386l129 -64v-34l38 -19M5 117l28 -14V44l48 -24"
+                stroke="#4be9ca"
+                opacity=".45"
+              />
+              <g fill="#4be9ca" stroke="#0a192b">
+                <circle cx="29" cy="215" r="3.3" />
+                <circle cx="121" cy="26" r="3.3" />
+                <circle cx="395" cy="62" r="3.3" />
+                <circle cx="412" cy="322" r="3.3" />
+                <circle cx="33" cy="44" r="3.3" />
+                <circle cx="29" cy="263" r="3.3" />
+                <circle cx="445" cy="87" r="3.3" />
+                <circle cx="71" cy="82" r="3.3" />
+                <circle cx="345" cy="8" r="3.3" />
+                <circle cx="412" cy="288" r="3.3" />
+                <circle cx="33" cy="103" r="3.3" />
+              </g>
+            </g>
+            <a
+              class="plate"
+              href="pages/access.html#ethernet"
+              aria-label="Ethernet · Канальный уровень"
+              color="#ffbc71"
+            >
+              <g transform="translate(217 299)">
+                <g class="slab">
+                  <use href="#rim" fill="url(#side3)" stroke="#ffbc71" stroke-opacity=".85" />
+                  <use
+                    href="#tile"
+                    stroke="#ffbc71"
+                    stroke-width="4"
+                    fill="none"
+                    filter="url(#light)"
+                    opacity=".42"
+                  />
+                  <use href="#tile" fill="#0b172a" />
+                  <use href="#tile" fill="url(#top3)" stroke="#ffbc71" stroke-width="1.55" />
+                  <use href="#tile" fill="url(#micro)" />
+                  <use
+                    href="#tile"
+                    transform="scale(.947)"
+                    fill="none"
+                    stroke="#ffbc71"
+                    stroke-opacity=".55"
+                    stroke-width=".8"
+                  />
+                  <g
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M-142 1l41 -20h27l21 -10M-133 13l45 -22h18l31 -15M-90 8h19l22 -11M-25 -50l21 10h34l24 -12M-8 -62l18 9h22M-86 26l26 -13h15l14 7M-68 35l23 -11M-45 47l27 -13h25l18 -9M-25 55l20 -10h26l24 -12M-4 64l20 -10h14l50 -24M117 -9l-39 19H60M92 16l30 -14h16M86 -25l-26 13m-4 -9 15 -7"
+                      opacity=".8"
+                    />
+                    <circle cx="-142" cy="1" r="2.1" fill="currentColor" />
+                    <circle cx="-53" cy="-29" r="2.1" fill="currentColor" />
+                    <circle cx="-39" cy="-24" r="2.1" fill="currentColor" />
+                    <circle cx="-90" cy="8" r="2.1" fill="currentColor" />
+                    <circle cx="-25" cy="-50" r="2.1" fill="currentColor" />
+                    <circle cx="-45" cy="24" r="2.1" fill="currentColor" />
+                    <circle cx="25" cy="25" r="2.1" fill="currentColor" />
+                    <circle cx="45" cy="33" r="2.1" fill="currentColor" />
+                    <circle cx="-31" cy="20" r="2.1" fill="currentColor" />
+                    <circle cx="80" cy="30" r="2.1" fill="currentColor" />
+                    <circle cx="117" cy="-9" r="2.1" fill="currentColor" />
+                    <circle cx="60" cy="10" r="2.1" fill="currentColor" />
+                    <circle cx="138" cy="2" r="2.1" fill="currentColor" />
+                    <circle cx="60" cy="-12" r="2.1" fill="currentColor" />
+                    <circle cx="56" cy="-21" r="2.1" fill="currentColor" />
+                  </g>
+
+                  <g fill="currentColor">
+                    <circle cx="-144" cy="17" r="1.85" />
+                    <circle cx="-136" cy="20.84" r="1.85" />
+                    <circle cx="-128" cy="24.68" r="1.85" />
+                  </g>
+                  <path d="M5 84 160 10M-5 84 -160 10" stroke="currentColor" opacity=".56" />
+                </g>
+              </g>
+              <g transform="translate(0 299)" fill="currentColor">
+                <path d="M359 14 406 -9H440" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <circle cx="359" cy="14" r="7" filter="url(#light)" opacity=".8" />
+                <circle cx="359" cy="14" r="3.6" stroke="#0a1828" stroke-width="1.4" />
+                <rect x="440" y="-34" width="153" height="56" fill="transparent" />
+                <text x="452" y="-6" font-size="19" font-weight="800" letter-spacing="-.4">Ethernet</text>
+                <text x="452" y="13" fill="#aebed1" font-size="12.8" font-weight="550">Канальный</text>
+              </g>
+            </a>
+            <a class="plate" href="pages/routing.html#ip" aria-label="IP · Сетевой уровень" color="#b4a1ff">
+              <g transform="translate(217 230)">
+                <g class="slab">
+                  <use href="#rim" fill="url(#side2)" stroke="#b4a1ff" stroke-opacity=".85" />
+                  <use
+                    href="#tile"
+                    stroke="#b4a1ff"
+                    stroke-width="4"
+                    fill="none"
+                    filter="url(#light)"
+                    opacity=".42"
+                  />
+                  <use href="#tile" fill="#0b172a" />
+                  <use href="#tile" fill="url(#top2)" stroke="#b4a1ff" stroke-width="1.55" />
+                  <use href="#tile" fill="url(#micro)" />
+                  <use
+                    href="#tile"
+                    transform="scale(.947)"
+                    fill="none"
+                    stroke="#b4a1ff"
+                    stroke-opacity=".55"
+                    stroke-width=".8"
+                  />
+                  <g
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M-142 1l41 -20h27l21 -10M-133 13l45 -22h18l31 -15M-90 8h19l22 -11M-25 -50l21 10h34l24 -12M-8 -62l18 9h22M-86 26l26 -13h15l14 7M-68 35l23 -11M-45 47l27 -13h25l18 -9M-25 55l20 -10h26l24 -12M-4 64l20 -10h14l50 -24M117 -9l-39 19H60M92 16l30 -14h16M86 -25l-26 13m-4 -9 15 -7"
+                      opacity=".8"
+                    />
+                    <circle cx="-142" cy="1" r="2.1" fill="currentColor" />
+                    <circle cx="-53" cy="-29" r="2.1" fill="currentColor" />
+                    <circle cx="-39" cy="-24" r="2.1" fill="currentColor" />
+                    <circle cx="-90" cy="8" r="2.1" fill="currentColor" />
+                    <circle cx="-25" cy="-50" r="2.1" fill="currentColor" />
+                    <circle cx="-45" cy="24" r="2.1" fill="currentColor" />
+                    <circle cx="25" cy="25" r="2.1" fill="currentColor" />
+                    <circle cx="45" cy="33" r="2.1" fill="currentColor" />
+                    <circle cx="-31" cy="20" r="2.1" fill="currentColor" />
+                    <circle cx="80" cy="30" r="2.1" fill="currentColor" />
+                    <circle cx="117" cy="-9" r="2.1" fill="currentColor" />
+                    <circle cx="60" cy="10" r="2.1" fill="currentColor" />
+                    <circle cx="138" cy="2" r="2.1" fill="currentColor" />
+                    <circle cx="60" cy="-12" r="2.1" fill="currentColor" />
+                    <circle cx="56" cy="-21" r="2.1" fill="currentColor" />
+                  </g>
+
+                  <g fill="currentColor">
+                    <circle cx="-144" cy="17" r="1.85" />
+                    <circle cx="-136" cy="20.84" r="1.85" />
+                    <circle cx="-128" cy="24.68" r="1.85" />
+                  </g>
+                  <path d="M5 84 160 10M-5 84 -160 10" stroke="currentColor" opacity=".56" />
+                </g>
+              </g>
+              <g transform="translate(0 230)" fill="currentColor">
+                <path d="M359 14 406 -9H440" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <circle cx="359" cy="14" r="7" filter="url(#light)" opacity=".8" />
+                <circle cx="359" cy="14" r="3.6" stroke="#0a1828" stroke-width="1.4" />
+                <rect x="440" y="-34" width="153" height="56" fill="transparent" />
+                <text x="452" y="-6" font-size="19" font-weight="800" letter-spacing="-.4">IP</text>
+                <text x="452" y="13" fill="#aebed1" font-size="12.8" font-weight="550">Сетевой</text>
+              </g>
+            </a>
+            <a
+              class="plate"
+              href="pages/transport.html#tcp"
+              aria-label="TCP · Транспортный уровень"
+              color="#68bbff"
+            >
+              <g transform="translate(217 161)">
+                <g class="slab">
+                  <use href="#rim" fill="url(#side1)" stroke="#68bbff" stroke-opacity=".85" />
+                  <use
+                    href="#tile"
+                    stroke="#68bbff"
+                    stroke-width="4"
+                    fill="none"
+                    filter="url(#light)"
+                    opacity=".42"
+                  />
+                  <use href="#tile" fill="#0b172a" />
+                  <use href="#tile" fill="url(#top1)" stroke="#68bbff" stroke-width="1.55" />
+                  <use href="#tile" fill="url(#micro)" />
+                  <use
+                    href="#tile"
+                    transform="scale(.947)"
+                    fill="none"
+                    stroke="#68bbff"
+                    stroke-opacity=".55"
+                    stroke-width=".8"
+                  />
+                  <g
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M-142 1l41 -20h27l21 -10M-133 13l45 -22h18l31 -15M-90 8h19l22 -11M-25 -50l21 10h34l24 -12M-8 -62l18 9h22M-86 26l26 -13h15l14 7M-68 35l23 -11M-45 47l27 -13h25l18 -9M-25 55l20 -10h26l24 -12M-4 64l20 -10h14l50 -24M117 -9l-39 19H60M92 16l30 -14h16M86 -25l-26 13m-4 -9 15 -7"
+                      opacity=".8"
+                    />
+                    <circle cx="-142" cy="1" r="2.1" fill="currentColor" />
+                    <circle cx="-53" cy="-29" r="2.1" fill="currentColor" />
+                    <circle cx="-39" cy="-24" r="2.1" fill="currentColor" />
+                    <circle cx="-90" cy="8" r="2.1" fill="currentColor" />
+                    <circle cx="-25" cy="-50" r="2.1" fill="currentColor" />
+                    <circle cx="-45" cy="24" r="2.1" fill="currentColor" />
+                    <circle cx="25" cy="25" r="2.1" fill="currentColor" />
+                    <circle cx="45" cy="33" r="2.1" fill="currentColor" />
+                    <circle cx="-31" cy="20" r="2.1" fill="currentColor" />
+                    <circle cx="80" cy="30" r="2.1" fill="currentColor" />
+                    <circle cx="117" cy="-9" r="2.1" fill="currentColor" />
+                    <circle cx="60" cy="10" r="2.1" fill="currentColor" />
+                    <circle cx="138" cy="2" r="2.1" fill="currentColor" />
+                    <circle cx="60" cy="-12" r="2.1" fill="currentColor" />
+                    <circle cx="56" cy="-21" r="2.1" fill="currentColor" />
+                  </g>
+
+                  <g fill="currentColor">
+                    <circle cx="-144" cy="17" r="1.85" />
+                    <circle cx="-136" cy="20.84" r="1.85" />
+                    <circle cx="-128" cy="24.68" r="1.85" />
+                  </g>
+                  <path d="M5 84 160 10M-5 84 -160 10" stroke="currentColor" opacity=".56" />
+                </g>
+              </g>
+              <g transform="translate(0 161)" fill="currentColor">
+                <path d="M359 14 406 -9H440" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <circle cx="359" cy="14" r="7" filter="url(#light)" opacity=".8" />
+                <circle cx="359" cy="14" r="3.6" stroke="#0a1828" stroke-width="1.4" />
+                <rect x="440" y="-34" width="153" height="56" fill="transparent" />
+                <text x="452" y="-6" font-size="19" font-weight="800" letter-spacing="-.4">TCP</text>
+                <text x="452" y="13" fill="#aebed1" font-size="12.8" font-weight="550">Транспортный</text>
+              </g>
+            </a>
+            <a class="plate" href="pages/web.html#http" aria-label="HTTP · Прикладной уровень" color="#66ffe0">
+              <g transform="translate(217 92)">
+                <g class="slab">
+                  <use href="#rim" fill="url(#side0)" stroke="#66ffe0" stroke-opacity=".85" />
+                  <use
+                    href="#tile"
+                    stroke="#66ffe0"
+                    stroke-width="4"
+                    fill="none"
+                    filter="url(#light)"
+                    opacity=".42"
+                  />
+                  <use href="#tile" fill="#0b172a" />
+                  <use href="#tile" fill="url(#top0)" stroke="#66ffe0" stroke-width="1.55" />
+                  <use href="#tile" fill="url(#micro)" />
+                  <use
+                    href="#tile"
+                    transform="scale(.947)"
+                    fill="none"
+                    stroke="#66ffe0"
+                    stroke-opacity=".55"
+                    stroke-width=".8"
+                  />
+                  <g
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M-142 1l41 -20h27l21 -10M-133 13l45 -22h18l31 -15M-90 8h19l22 -11M-25 -50l21 10h34l24 -12M-8 -62l18 9h22M-86 26l26 -13h15l14 7M-68 35l23 -11M-45 47l27 -13h25l18 -9M-25 55l20 -10h26l24 -12M-4 64l20 -10h14l50 -24M117 -9l-39 19H60M92 16l30 -14h16M86 -25l-26 13m-4 -9 15 -7"
+                      opacity=".8"
+                    />
+                    <circle cx="-142" cy="1" r="2.1" fill="currentColor" />
+                    <circle cx="-53" cy="-29" r="2.1" fill="currentColor" />
+                    <circle cx="-39" cy="-24" r="2.1" fill="currentColor" />
+                    <circle cx="-90" cy="8" r="2.1" fill="currentColor" />
+                    <circle cx="-25" cy="-50" r="2.1" fill="currentColor" />
+                    <circle cx="-45" cy="24" r="2.1" fill="currentColor" />
+                    <circle cx="25" cy="25" r="2.1" fill="currentColor" />
+                    <circle cx="45" cy="33" r="2.1" fill="currentColor" />
+                    <circle cx="-31" cy="20" r="2.1" fill="currentColor" />
+                    <circle cx="80" cy="30" r="2.1" fill="currentColor" />
+                    <circle cx="117" cy="-9" r="2.1" fill="currentColor" />
+                    <circle cx="60" cy="10" r="2.1" fill="currentColor" />
+                    <circle cx="138" cy="2" r="2.1" fill="currentColor" />
+                    <circle cx="60" cy="-12" r="2.1" fill="currentColor" />
+                    <circle cx="56" cy="-21" r="2.1" fill="currentColor" />
+                  </g>
+                  <g
+                    transform="matrix(.92 .44 -.92 .44 0 0)"
+                    stroke="#baffe9"
+                    stroke-width="3.6"
+                    stroke-linecap="round"
+                    fill="none"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="-36" y="-29" width="72" height="58" rx="6" fill="#0c414b" />
+                    <path
+                      d="M-36 -14H36M-27 -21h.1m7 0h.1m7 0h.1M-12 0l-9 8 9 8m24 0 9 -8 -9 -8M-4 19 4 -3"
+                    />
+                  </g>
+                  <g fill="currentColor">
+                    <circle cx="-144" cy="17" r="1.85" />
+                    <circle cx="-136" cy="20.84" r="1.85" />
+                    <circle cx="-128" cy="24.68" r="1.85" />
+                  </g>
+                  <path d="M5 84 160 10M-5 84 -160 10" stroke="currentColor" opacity=".56" />
+                </g>
+              </g>
+              <g transform="translate(0 92)" fill="currentColor">
+                <path d="M359 14 406 -9H440" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <circle cx="359" cy="14" r="7" filter="url(#light)" opacity=".8" />
+                <circle cx="359" cy="14" r="3.6" stroke="#0a1828" stroke-width="1.4" />
+                <rect x="440" y="-34" width="153" height="56" fill="transparent" />
+                <text x="452" y="-6" font-size="19" font-weight="800" letter-spacing="-.4">HTTP</text>
+                <text x="452" y="13" fill="#aebed1" font-size="12.8" font-weight="550">Прикладной</text>
+              </g>
+            </a>
+          </svg>
+        </div>
+      </section>
+      <div class="wrap dashboard">
+        <div class="sectionLine">
+          <h2>Главы</h2>
+          <a href="pages/topics.html"
+            >Все 39 тем
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <div class="chapters">
+          <section class="chapter">
+            <a class="chapterLink" href="pages/access.html"
+              ><div>
+                <span class="tile" style="--fg: #067e6d; --tint: #d5f7ea"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6.4 6.4 0 0 1 8 0M12 20h.01"
+                    /></svg></span
+                ><span>Глава 01</span
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Подключение к сети</h3></a
+            >
+            <p>
+              <a href="pages/access.html#ethernet">Ethernet</a> <i>·</i> <a href="pages/access.html#wi-fi">Wi-Fi</a>
+              <i>·</i> <a href="pages/access.html#wpa3">WPA3</a> <i>·</i> <a href="pages/access.html#radius">RADIUS</a>
+              <i>·</i> <a href="pages/access.html#captive-portal">Captive Portal</a> <i>·</i>
+              <a href="pages/access.html#pppoe">PPPoE</a>
+            </p>
+          </section>
+          <section class="chapter">
+            <a class="chapterLink" href="pages/routing.html"
+              ><div>
+                <span class="tile" style="--fg: #2462c7; --tint: #e2edff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9"
+                    /></svg></span
+                ><span>Глава 02</span
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Адреса и маршруты</h3></a
+            >
+            <p>
+              <a href="pages/routing.html#ip">IP</a> <i>·</i> <a href="pages/routing.html#ipv6">IPv6</a> <i>·</i>
+              <a href="pages/routing.html#icmp">ICMP</a> <i>·</i> <a href="pages/routing.html#bgp">BGP</a> <i>·</i>
+              <a href="pages/routing.html#igmp">IGMP</a>
+            </p>
+          </section>
+          <section class="chapter">
+            <a class="chapterLink" href="pages/transport.html"
+              ><div>
+                <span class="tile" style="--fg: #7343c8; --tint: #efe8ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" /></svg></span
+                ><span>Глава 03</span
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Доставка данных</h3></a
+            >
+            <p>
+              <a href="pages/transport.html#tcp">TCP</a> <i>·</i> <a href="pages/transport.html#udp">UDP</a> <i>·</i>
+              <a href="pages/transport.html#quic">QUIC</a>
+            </p>
+          </section>
+          <section class="chapter">
+            <a class="chapterLink" href="pages/services.html"
+              ><div>
+                <span class="tile" style="--fg: #bc570a; --tint: #ffedd9"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 3h16q1 0 1 1v6H3V4q0-1 1-1ZM3 14h18v6q0 1-1 1H4q-1 0-1-1ZM7 6.5h.02M7 17.5h.02M16 6.5h1.5M16 17.5h1.5"
+                    /></svg></span
+                ><span>Глава 04</span
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Сетевые службы</h3></a
+            >
+            <p>
+              <a href="pages/services.html#dhcp">DHCP</a> <i>·</i> <a href="pages/services.html#dns">DNS</a> <i>·</i>
+              <a href="pages/services.html#dns-over-https">DNS over HTTPS</a> <i>·</i>
+              <a href="pages/services.html#dnssec">DNSSEC</a> <i>·</i> <a href="pages/services.html#ntp">NTP</a>
+            </p>
+          </section>
+          <section class="chapter">
+            <a class="chapterLink" href="pages/web.html"
+              ><div>
+                <span class="tile" style="--fg: #126bb6; --tint: #def1ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"
+                    /></svg></span
+                ><span>Глава 05</span
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Веб и шифрование</h3></a
+            >
+            <p>
+              <a href="pages/web.html#http">HTTP</a> <i>·</i> <a href="pages/web.html#tlsssl">TLS/SSL</a> <i>·</i>
+              <a href="pages/web.html#https">HTTPS</a> <i>·</i> <a href="pages/web.html#websocket">WebSocket</a>
+            </p>
+          </section>
+          <section class="chapter">
+            <a class="chapterLink" href="pages/media.html"
+              ><div>
+                <span class="tile" style="--fg: #b73a74; --tint: #ffebf5"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 5h9q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM16 10l6-4v12l-6-4" /></svg></span
+                ><span>Глава 06</span
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Звонки и трансляции</h3></a
+            >
+            <p>
+              <a href="pages/media.html#webrtc">WebRTC</a> <i>·</i> <a href="pages/media.html#sip">SIP</a> <i>·</i>
+              <a href="pages/media.html#rtsp">RTSP</a> <i>·</i> <a href="pages/media.html#rtmp">RTMP</a>
+            </p>
+          </section>
+          <section class="chapter">
+            <a class="chapterLink" href="pages/data.html"
+              ><div>
+                <span class="tile" style="--fg: #197d54; --tint: #dff7e5"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 7l10 7L22 7"
+                    /></svg></span
+                ><span>Глава 07</span
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Почта, файлы и устройства</h3></a
+            >
+            <p>
+              <a href="pages/data.html#smtp">SMTP</a> <i>·</i> <a href="pages/data.html#imap">IMAP</a> <i>·</i>
+              <a href="pages/data.html#pop3">POP3</a> <i>·</i> <a href="pages/data.html#ftp">FTP</a> <i>·</i>
+              <a href="pages/data.html#smb">SMB</a> <i>·</i> <a href="pages/data.html#modbus">Modbus</a>
+            </p>
+          </section>
+          <section class="chapter">
+            <a class="chapterLink" href="pages/gateways.html"
+              ><div>
+                <span class="tile" style="--fg: #5053bc; --tint: #e9e9ff"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5" /></svg></span
+                ><span>Глава 08</span
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <h3>Прокси и VPN</h3></a
+            >
+            <p>
+              <a href="pages/gateways.html#http-proxy">HTTP Proxy</a> <i>·</i>
+              <a href="pages/gateways.html#socks5">SOCKS5</a> <i>·</i>
+              <a href="pages/gateways.html#reverse-proxy">Reverse Proxy</a> <i>·</i>
+              <a href="pages/gateways.html#ssh">SSH</a> <i>·</i> <a href="pages/gateways.html#wireguard">WireGuard</a>
+              <i>·</i> <a href="pages/gateways.html#ipsec">IPsec</a>
+            </p>
+          </section>
+        </div>
+        <section class="journey">
+          <div>
+            <div class="eyebrow">Пример</div>
+            <h2>Как открывается сайт?</h2>
+            <p>
+              Ноутбук уже подключён к Wi-Fi. Кэш пуст, а сервер использует HTTPS поверх TCP. Вот через какие
+              этапы пройдёт запрос.
+            </p>
+          </div>
+          <ol>
+            <li>
+              <a href="pages/services.html#dns"
+                ><b>DNS</b><span>Узнаём IP-адрес по имени сайта</span
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="pages/transport.html#tcp"
+                ><b>TCP</b><span>Устанавливаем соединение с сервером</span
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="pages/web.html#tlsssl"
+                ><b>TLS/SSL</b><span>Проверяем сертификат и договариваемся о шифровании</span
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="pages/web.html#http"
+                ><b>HTTP</b><span>Запрашиваем страницу и получаем ответ</span
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+    <footer class="bottom">
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <div class="outlinks">
+          <a href="pages/glossary.html#sources">Источники</a
+          ><a href="https://protocol-explorer-alpha.vercel.app/"
+            >Protocol Explorer
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg></a
+          ><a href="https://github.com/staneles-crypto/network-protocols"
+            >GitHub
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="searchBox" aria-label="Поиск по темам">
+      <div class="inputLine">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+        ><input
+          type="search"
+          autocomplete="off"
+          placeholder="Тема, понятие или порт"
+          aria-label="Тема, понятие или порт"
+          autofocus
+        /><button class="dismiss" aria-label="Закрыть поиск">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14m0-14L5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="results"></div>
+    </dialog>
+  </body>
+</html>

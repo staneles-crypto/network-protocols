@@ -1,0 +1,1980 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Почта, файлы и устройства · Сетевой атлас</title>
+    <meta
+      name="description"
+      content="Учебный конспект по сетевым протоколам. 39 тем с примерами, вопросами и практикумом."
+    />
+    <meta name="theme-color" content="#0b1628" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/cyrillic.woff2" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script defer src="../assets/search.js"></script>
+    <script defer src="../assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Перейти к содержанию</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <nav id="menu" aria-label="Меню">
+          <a href="../index.html">Главная</a><a href="topics.html" aria-current="page">Все темы</a
+          ><a href="practice.html">Практикум</a><a href="glossary.html">Словарь</a>
+        </nav>
+        <button class="openSearch" aria-label="Поиск по темам" aria-haspopup="dialog">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+          ><span>Поиск</span><kbd>Ctrl K</kbd>
+        </button>
+        <a
+          class="repo"
+          href="https://github.com/staneles-crypto/network-protocols"
+          aria-label="Проект на GitHub"
+          title="Проект на GitHub"
+          ><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.11-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.45 4.45 0 0 1 1.18 3.08c0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"
+            /></svg
+        ></a>
+        <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <div class="overview">
+        <div class="wrap inner narrow">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Глава 07</span>
+          </nav>
+          <div class="eyebrow">Глава 07 / 6 тем</div>
+          <h1>Почта, файлы и устройства</h1>
+          <div class="prose">
+            <p>Как получить письмо, открыть общую папку и прочитать показания датчика?</p>
+          </div>
+          <div class="rows">
+            <a class="topicRow" data-key="smtp" href="data.html#smtp"
+              ><span class="rank">28</span><b>SMTP</b><span>Отправка почты</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="imap" href="data.html#imap"
+              ><span class="rank">29</span><b>IMAP</b><span>Почта на разных устройствах</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="pop3" href="data.html#pop3"
+              ><span class="rank">30</span><b>POP3</b><span>Загрузка писем на компьютер</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="ftp" href="data.html#ftp"
+              ><span class="rank">31</span><b>FTP</b><span>Передача файлов</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="smb" href="data.html#smb"
+              ><span class="rank">32</span><b>SMB</b><span>Общая папка в сети</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg></a
+            ><a class="topicRow" data-key="modbus" href="data.html#modbus"
+              ><span class="rank">33</span><b>Modbus</b><span>Получение данных с оборудования</span
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+
+          <nav class="step" aria-label="Переход между страницами">
+            <a href="media.html"
+              ><svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 12H4m7 7-7-7 7-7" /></svg
+              ><span><small>Назад</small>Звонки и трансляции</span></a
+            ><a href="gateways.html"
+              ><span><small>Дальше</small>Прокси и VPN</span
+              ><svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </nav>
+        </div>
+      </div>
+      <section class="lesson" tabindex="-1" id="smtp" aria-label="SMTP">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="data.html">Почта, файлы и устройства</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>SMTP</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 28 из 39</div>
+              <h1>SMTP</h1>
+              <div class="prose short">
+                <p>
+                  SMTP отвечает за отправку писем. Сначала почтовая программа передаёт письмо своему серверу.
+                  Если получатель на другом почтовом сервисе, дальше уже общаются два сервера.
+                </p>
+                <p>
+                  Чтобы понять, куда переслать письмо, сервер ищет запись MX в
+                  <a href="services.html#dns">DNS</a> по домену после знака @. В этой записи указано имя
+                  сервера, который принимает почту для домена.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Отправляем преподавателю отчёт. Подтверждение от сервера означает,
+                  что он принял письмо для доставки. Прочитал ли его преподаватель, отсюда узнать нельзя.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Почтовая программа передаёт письмо своему серверу.</li>
+                    <li>Сервер узнаёт через DNS, куда отправлять почту для домена получателя.</li>
+                    <li>Он пересылает письмо серверу получателя и ждёт подтверждения.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="services.html#dns"
+                    >DNS
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="data.html#imap"
+                    >IMAP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="data.html#pop3"
+                    >POP3
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="media.html#rtmp"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>RTMP</span></a
+                ><a href="data.html#imap"
+                  ><span><small>Дальше</small>IMAP</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="data.html"
+                ><span class="tile" style="--fg: #197d54; --tint: #dff7e5"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 7l10 7L22 7"
+                    /></svg></span
+                ><span><small>Глава 07</small>Почта, файлы и устройства</span></a
+              >
+              <a class="topicRow" data-key="smtp" href="data.html#smtp" aria-current="page"
+                ><span class="rank">28</span><b>SMTP</b><span>Отправка почты</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="imap" href="data.html#imap"
+                ><span class="rank">29</span><b>IMAP</b><span>Почта на разных устройствах</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pop3" href="data.html#pop3"
+                ><span class="rank">30</span><b>POP3</b><span>Загрузка писем на компьютер</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ftp" href="data.html#ftp"
+                ><span class="rank">31</span><b>FTP</b><span>Передача файлов</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="smb" href="data.html#smb"
+                ><span class="rank">32</span><b>SMB</b><span>Общая папка в сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="modbus" href="data.html#modbus"
+                ><span class="rank">33</span><b>Modbus</b><span>Получение данных с оборудования</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="imap" aria-label="IMAP">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="data.html">Почта, файлы и устройства</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>IMAP</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 29 из 39</div>
+              <h1>IMAP</h1>
+              <div class="prose short">
+                <p>
+                  IMAP позволяет работать с почтой прямо на сервере. Там хранятся письма, папки и отметки о
+                  прочтении. Несколько устройств могут видеть одно и то же состояние ящика.
+                </p>
+                <p>
+                  Программа запрашивает список писем, а содержимое и вложения может загрузить позже. Если
+                  переместить письмо в другую папку, это изменение сохранится на сервере.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Утром прочитал письмо на телефоне. Когда открыл почту на ноутбуке,
+                  письмо уже помечено как прочитанное. Для отправки ответа программа использует
+                  <a href="data.html#smtp">SMTP</a>.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Телефон запрашивает письмо с сервера.</li>
+                    <li>После прочтения программа меняет отметку на сервере.</li>
+                    <li>Ноутбук обновляет папку и видит эту отметку.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="data.html#smtp"
+                    >SMTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="data.html#pop3"
+                    >POP3
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#tlsssl"
+                    >TLS/SSL
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="data.html#smtp"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>SMTP</span></a
+                ><a href="data.html#pop3"
+                  ><span><small>Дальше</small>POP3</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="data.html"
+                ><span class="tile" style="--fg: #197d54; --tint: #dff7e5"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 7l10 7L22 7"
+                    /></svg></span
+                ><span><small>Глава 07</small>Почта, файлы и устройства</span></a
+              >
+              <a class="topicRow" data-key="smtp" href="data.html#smtp"
+                ><span class="rank">28</span><b>SMTP</b><span>Отправка почты</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="imap" href="data.html#imap" aria-current="page"
+                ><span class="rank">29</span><b>IMAP</b><span>Почта на разных устройствах</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pop3" href="data.html#pop3"
+                ><span class="rank">30</span><b>POP3</b><span>Загрузка писем на компьютер</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ftp" href="data.html#ftp"
+                ><span class="rank">31</span><b>FTP</b><span>Передача файлов</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="smb" href="data.html#smb"
+                ><span class="rank">32</span><b>SMB</b><span>Общая папка в сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="modbus" href="data.html#modbus"
+                ><span class="rank">33</span><b>Modbus</b><span>Получение данных с оборудования</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="pop3" aria-label="POP3">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="data.html">Почта, файлы и устройства</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>POP3</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 30 из 39</div>
+              <h1>POP3</h1>
+              <div class="prose short">
+                <p>
+                  POP3 позволяет скачать письма с сервера и хранить их у себя. Программа запрашивает список
+                  писем, выбирает нужные и загружает их на устройство.
+                </p>
+                <p>
+                  Скачивание и удаление письма с сервера выполняются отдельно. В настройках можно оставить
+                  копии на сервере. Для синхронизации папок и отметок между несколькими устройствами удобнее
+                  <a href="data.html#imap">IMAP</a>.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Перед поездкой можно загрузить письма на ноутбук и читать их в
+                  поезде даже без интернета. Новые письма появятся после следующего подключения.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Почтовая программа запрашивает список писем.</li>
+                    <li>Она скачивает нужные сообщения.</li>
+                    <li>В зависимости от настроек копии остаются на сервере или удаляются с него.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="data.html#imap"
+                    >IMAP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="data.html#smtp"
+                    >SMTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="web.html#tlsssl"
+                    >TLS/SSL
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="data.html#imap"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>IMAP</span></a
+                ><a href="data.html#ftp"
+                  ><span><small>Дальше</small>FTP</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="data.html"
+                ><span class="tile" style="--fg: #197d54; --tint: #dff7e5"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 7l10 7L22 7"
+                    /></svg></span
+                ><span><small>Глава 07</small>Почта, файлы и устройства</span></a
+              >
+              <a class="topicRow" data-key="smtp" href="data.html#smtp"
+                ><span class="rank">28</span><b>SMTP</b><span>Отправка почты</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="imap" href="data.html#imap"
+                ><span class="rank">29</span><b>IMAP</b><span>Почта на разных устройствах</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pop3" href="data.html#pop3" aria-current="page"
+                ><span class="rank">30</span><b>POP3</b><span>Загрузка писем на компьютер</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ftp" href="data.html#ftp"
+                ><span class="rank">31</span><b>FTP</b><span>Передача файлов</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="smb" href="data.html#smb"
+                ><span class="rank">32</span><b>SMB</b><span>Общая папка в сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="modbus" href="data.html#modbus"
+                ><span class="rank">33</span><b>Modbus</b><span>Получение данных с оборудования</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="ftp" aria-label="FTP">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="data.html">Почта, файлы и устройства</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>FTP</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 31 из 39</div>
+              <h1>FTP</h1>
+              <div class="prose short">
+                <p>
+                  Через FTP можно загружать файлы на сервер и скачивать их обратно. Для команд и содержимого
+                  файла используются разные соединения <a href="transport.html#tcp">TCP</a>.
+                </p>
+                <p>
+                  Сначала программа подключается к порту 21 и отправляет команды. Для списка файлов или самого
+                  файла открывается ещё одно соединение. После передачи данных соединение для команд может
+                  остаться открытым.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Удалось войти на сервер, но список папок так и не появился. В такой
+                  ситуации могло открыться только соединение для команд.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Клиент подключается к серверу и просит нужный файл.</li>
+                    <li>Для содержимого открывается отдельное соединение.</li>
+                    <li>После передачи сервер сообщает, всё ли прошло успешно.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="data.html#smb"
+                    >SMB
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="gateways.html#ssh"
+                    >SSH
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="transport.html#tcp"
+                    >TCP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="data.html#pop3"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>POP3</span></a
+                ><a href="data.html#smb"
+                  ><span><small>Дальше</small>SMB</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="data.html"
+                ><span class="tile" style="--fg: #197d54; --tint: #dff7e5"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 7l10 7L22 7"
+                    /></svg></span
+                ><span><small>Глава 07</small>Почта, файлы и устройства</span></a
+              >
+              <a class="topicRow" data-key="smtp" href="data.html#smtp"
+                ><span class="rank">28</span><b>SMTP</b><span>Отправка почты</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="imap" href="data.html#imap"
+                ><span class="rank">29</span><b>IMAP</b><span>Почта на разных устройствах</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pop3" href="data.html#pop3"
+                ><span class="rank">30</span><b>POP3</b><span>Загрузка писем на компьютер</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ftp" href="data.html#ftp" aria-current="page"
+                ><span class="rank">31</span><b>FTP</b><span>Передача файлов</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="smb" href="data.html#smb"
+                ><span class="rank">32</span><b>SMB</b><span>Общая папка в сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="modbus" href="data.html#modbus"
+                ><span class="rank">33</span><b>Modbus</b><span>Получение данных с оборудования</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="smb" aria-label="SMB">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="data.html">Почта, файлы и устройства</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>SMB</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 32 из 39</div>
+              <h1>SMB</h1>
+              <div class="prose short">
+                <p>
+                  SMB позволяет работать с файлами и папками на другом компьютере по сети. Для пользователя
+                  общая папка выглядит почти так же, как папка на своём диске.
+                </p>
+                <p>
+                  Компьютер подключается к серверу и сообщает, от чьего имени идёт запрос. Сервер проверяет
+                  права доступа. Одному пользователю можно разрешить чтение, другому ещё и запись.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> В аудитории преподаватель кладёт задания в общую папку. Все
+                  студенты могут открыть один и тот же файл, но менять оригинал разрешено только
+                  преподавателю.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Компьютер подключается к серверу и подтверждает учётную запись.</li>
+                    <li>Сервер проверяет права доступа к папке.</li>
+                    <li>Программа открывает файл и запрашивает нужные данные.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="access.html#ethernet"
+                    >Ethernet
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="data.html#ftp"
+                    >FTP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="transport.html#tcp"
+                    >TCP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="data.html#ftp"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>FTP</span></a
+                ><a href="data.html#modbus"
+                  ><span><small>Дальше</small>Modbus</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="data.html"
+                ><span class="tile" style="--fg: #197d54; --tint: #dff7e5"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 7l10 7L22 7"
+                    /></svg></span
+                ><span><small>Глава 07</small>Почта, файлы и устройства</span></a
+              >
+              <a class="topicRow" data-key="smtp" href="data.html#smtp"
+                ><span class="rank">28</span><b>SMTP</b><span>Отправка почты</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="imap" href="data.html#imap"
+                ><span class="rank">29</span><b>IMAP</b><span>Почта на разных устройствах</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pop3" href="data.html#pop3"
+                ><span class="rank">30</span><b>POP3</b><span>Загрузка писем на компьютер</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ftp" href="data.html#ftp"
+                ><span class="rank">31</span><b>FTP</b><span>Передача файлов</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="smb" href="data.html#smb" aria-current="page"
+                ><span class="rank">32</span><b>SMB</b><span>Общая папка в сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="modbus" href="data.html#modbus"
+                ><span class="rank">33</span><b>Modbus</b><span>Получение данных с оборудования</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" tabindex="-1" id="modbus" aria-label="Modbus">
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label="Навигация по разделам">
+            <a href="../index.html">Главная</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="topics.html">Все темы</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><a href="data.html">Почта, файлы и устройства</a
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" /></svg
+            ><span>Modbus</span>
+          </nav>
+          <div class="reading">
+            <article>
+              <div class="eyebrow">Тема 33 из 39</div>
+              <h1>Modbus</h1>
+              <div class="prose short">
+                <p>
+                  Через Modbus программа обменивается данными с контроллером, к которому подключено
+                  оборудование. Значения можно читать из пронумерованных ячеек памяти. Такие ячейки называют
+                  регистрами.
+                </p>
+                <p>
+                  По документации устройства программа узнаёт, где лежит нужное число и в каких единицах оно
+                  записано. В Modbus TCP запрос и ответ можно сопоставить по номеру операции.
+                </p>
+                <p class="example">
+                  <strong>Пример.</strong> Программа запрашивает температуру. Ответ
+                  <code>Illegal Data Address</code> означает, что контроллер на связи, но указан неверный
+                  адрес ячейки. Этот адрес внутри устройства отличается от его
+                  <a href="routing.html#ip">IP-адреса</a>.
+                </p>
+              </div>
+
+              <details class="fold deep">
+                <summary>Как это работает по шагам</summary>
+                <div class="prose">
+                  <ol>
+                    <li>Программа указывает адрес ячейки. Такие ячейки называют регистрами.</li>
+                    <li>Контроллер возвращает записанное там число.</li>
+                    <li>Программа переводит число в градусы по инструкции к устройству.</li>
+                  </ol>
+                </div>
+              </details>
+              <div class="more">
+                <h2>Связанные темы</h2>
+                <div class="tags">
+                  <a href="transport.html#tcp"
+                    >TCP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="routing.html#ip"
+                    >IP
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg></a
+                  ><a href="data.html#smb"
+                    >SMB
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.85"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></a>
+                </div>
+              </div>
+              <nav class="step" aria-label="Переход между страницами">
+                <a href="data.html#smb"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 12H4m7 7-7-7 7-7" /></svg
+                  ><span><small>Назад</small>SMB</span></a
+                ><a href="gateways.html#http-proxy"
+                  ><span><small>Дальше</small>HTTP Proxy</span
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></a>
+              </nav>
+            </article>
+            <aside>
+              <a class="sideHead" href="data.html"
+                ><span class="tile" style="--fg: #197d54; --tint: #dff7e5"
+                  ><svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 7l10 7L22 7"
+                    /></svg></span
+                ><span><small>Глава 07</small>Почта, файлы и устройства</span></a
+              >
+              <a class="topicRow" data-key="smtp" href="data.html#smtp"
+                ><span class="rank">28</span><b>SMTP</b><span>Отправка почты</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="imap" href="data.html#imap"
+                ><span class="rank">29</span><b>IMAP</b><span>Почта на разных устройствах</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="pop3" href="data.html#pop3"
+                ><span class="rank">30</span><b>POP3</b><span>Загрузка писем на компьютер</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="ftp" href="data.html#ftp"
+                ><span class="rank">31</span><b>FTP</b><span>Передача файлов</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="smb" href="data.html#smb"
+                ><span class="rank">32</span><b>SMB</b><span>Общая папка в сети</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg></a
+              ><a class="topicRow" data-key="modbus" href="data.html#modbus" aria-current="page"
+                ><span class="rank">33</span><b>Modbus</b><span>Получение данных с оборудования</span
+                ><svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></a>
+              <a class="all" href="topics.html"
+                >Все темы
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bottom">
+      <div class="wrap">
+        <a class="brand" href="../index.html"
+          ><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#5cf1ca" d="M18 1 35 10 18 19 1 10z" />
+            <path fill="#39cda8" d="M1 17.5 5.5 15 18 21.6 30.5 15 35 17.5 18 26.5z" />
+            <path fill="#249f8e" d="M1 25 5.5 22.5 18 29 30.5 22.5 35 25 18 34z" /></svg
+          >Сетевой атлас</a
+        >
+        <div class="outlinks">
+          <a href="glossary.html#sources">Источники</a
+          ><a href="https://protocol-explorer-alpha.vercel.app/"
+            >Protocol Explorer
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg></a
+          ><a href="https://github.com/staneles-crypto/network-protocols"
+            >GitHub
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M6 6h12v12" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="searchBox" aria-label="Поиск по темам">
+      <div class="inputLine">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5" /></svg
+        ><input
+          type="search"
+          autocomplete="off"
+          placeholder="Тема, понятие или порт"
+          aria-label="Тема, понятие или порт"
+          autofocus
+        /><button class="dismiss" aria-label="Закрыть поиск">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14m0-14L5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="results"></div>
+    </dialog>
+  </body>
+</html>
